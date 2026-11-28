@@ -14530,3 +14530,15 @@ Overnight pipeline 2026-11-08T07:14Z (queue delta first: 0 merged BY this run; 3
 - STEP 6/7/8: no new thread, no new pulls — Bannon fold lane owns its remaining UNSTABLE PRs; WH #1851 lane owns; stand down.
 - BLOCKED >72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge. Plus carried: TorBox key dead; zrok stable share DOWN. Open owner decision: delete the empty published i-am-weasel-torbox-v1 release?
 - IDLE: last user msg 2026-11-23T16:03:20Z (~1991 min idle at run start).
+## Overnight pipeline — 2026-11-28T21:14Z (30-min run)
+- QUEUE SYNC: AO #1270 (20:44Z run's sync) verified LANDED-VERIFIED this run (merge 3e80a1e == tip, compare identical); AO #1269 merge 419f107 ancestor of tip. This run's own sync PR (number + merge recorded in next run's addendum).
+- QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 head moves, 0 tip moves since 20:44Z except the known AO tip move (the 20:44Z sync merge itself). Queue 89 open / 43 blocked, unchanged. Full 15-repo sweep: 11/11 via overnight-sweep.py (_sweep-2114.jsonl, exit 0) + 4 re-probed (_sweep-2114-reprobe.jsonl); histogram UNSTABLE 43 / BLOCKED 11 / CLEAN 6 / DIRTY 29.
+- STEP 1: No green+mergeable+not-held PRs. All 6 CLEAN held: WH #1835 (owner-held), CJ #429 (owner's call), PPWA #290/#293 (owner's call), PA3D #7 (do-not-merge), PA2D #9 (draft, CLEAN). Bannon heads unchanged (#634 ed0d78d, #631 c9a4b03, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 draft). Bannon CI outage persists — NO new workflow runs since 20:20:32Z.
+- STEP 2: verify-done 8/8 HOLD (AO #1270/#1269, PA3D S1/S2, DG #95, Bannon #575, CJ #458, WH #1858). 0 false claims.
+- STEP 3: 1245 checkpoints, 0 running, 0 stale-watchdog. Nothing to resume.
+- STEP 4: MEMORY.md md5 376e8e52 -> 3828960f — memory-system compaction only, no new canon. Canon-sync nothing new.
+- STEP 5: Disk 77% (35G free). Failure-alerts nothing new. at-inflate2 pid 3121 alive, 3.2/55.5GB at 21:09:18Z, watchdog-owned, untouched. Proof server :8765 still down (Bannon-chat-owned). No media processes running. VM uptime 51 min (boot 20:24:46Z, restart #24).
+- STEP 6/7/8: no new thread, no new pulls.
+- BLOCKED >72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge.
+- IDLE: last user msg 2026-11-28T11:45:50Z (569 min idle at run start).
+- SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).
