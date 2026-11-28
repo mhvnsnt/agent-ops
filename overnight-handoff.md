@@ -1,3 +1,15 @@
+## Overnight pipeline — 2026-11-28T22:14Z (30-min run)
+- QUEUE DELTA: 0 merged BY this run. AO #1272 (21:44Z sync) verified LANDED-VERIFIED this run (merge 5c15e7c7 == tip, compare identical). 0 new opens, 0 closures, 0 head moves, 0 tip moves since 21:44Z except the AO tip move 049b780 -> 5c15e7c (the 21:44Z sync merge itself). 0 false claims (verify-done 8/8 HOLD). Queue: 89 open / 43 blocked (unchanged).
+- STEP 1: No green+mergeable+not-held PRs. CLEAN PRs all held: WH #1835 (OWNER-HELD), CJ #429 (owner's call), PPWA #290/#293 (owner's call), PA3D #7 (do-not-merge), PA2D #9 (draft). Bannon CI outage CONFIRMED still active — NO new workflow runs since 20:20:32Z.
+- STEP 2: verify-done 8/8 HOLD (AO #1272 5c15e7c7, AO #1271 049b780, PA3D S2 d9b90b3, PA3D S1 c94a92a, DG #95 3ec5afc, Bannon #575 61a1746, CJ #458 b166a57, WH #1858 9872b47).
+- STEP 3: 1245 checkpoints, 0 running, 0 stale-watchdog. Nothing to resume.
+- STEP 4: MEMORY.md md5 c850ef11 -> 80320a75 — newest entry is the PIPELINE 21:44Z RUN entry (parent flush) — operational, NOT game canon. No canon PR owed. New baseline saved _canon-baseline-2214.md.
+- STEP 5: Disk 77% (35G free). Failure-alerts nothing new. at-inflate2 pid 3121 alive, 8.6/55.5GB at 22:10Z — on cadence post-restart-#24 relaunch, NOT a stall. Proof server :8765 still down (Bannon-chat-owned).
+- STEP 6/7/8: no new thread, no new pulls.
+- BLOCKED >72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge.
+- IDLE: last user msg 2026-11-28T11:45:50Z (628 min idle at run start).
+- SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).
+
 ## Overnight pipeline — 2026-11-28T20:44Z (30-min run)
 - QUEUE DELTA: 0 merged BY this run. 19:44Z run died with VM restart #24 (20:24:46Z) before opening its sync PR — its branch+commit survived (6278e9b9), this run opens+merges that PR, then its own sync follows. 0 new opens, 0 closures, 0 head moves, 0 tip moves since 19:44Z. 0 false claims (verify-done 7/7 HOLD). Queue: 89 open / 43 blocked (unchanged).
 - STEP 1: No green+mergeable+not-held PRs. CLEAN PRs all held: WH #1835 (OWNER-HELD), CJ #429 (owner's call), PPWA #290/#293 (owner's call), PA3D #7 (do-not-merge), PA2D #9 (draft). Bannon CI outage CONFIRMED still active — NEW runs 20:07Z drive-sync + 20:20Z Keepalive, both failure on 333021f.
