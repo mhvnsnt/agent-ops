@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-11-29T23:44Z (30-min run)
+- QUOTA WALL CLOSED this run (lock touch, new-file probe, log append all EDQUOT; the 23:44:27Z started line landed before it re-closed — flickers ~1-2h). Backfill of the 23:14Z log line + daily-note entry still pending (relay kept at /tmp/overnight-relay-2314.md); 23:14 record lives on main via AO #1315. Sync via Git Data API from in-memory content.
+- VM RESTART #37 LANDED 22:56Z (boot Nov 29 22:56).
+- QUEUE DELTA: 0 merged BY this run. AO #1315 sync verified LANDED-VERIFIED by content (merge 94c5a86 == tip, merged 23:29:42Z, blobs 87f63d51/5cf3c385). WH #1861 head unchanged 64250a9 (no push 7). Queue 89 open / 43 blocked; histogram blocked 12 / unstable 32 / clean 5 / dirty 29 (identical to 23:14Z).
+- VERIFY-DONE 9/9 HOLD + 1 LANDED this run, 0 false claims (AO #1315, WH #1869, Bannon #638/#631/#634, CJ #458/#465, WH #1861, DG #97, PA3D S6).
+- CHECKPOINTS: 1246, 0 running, 0 stale-watchdog — nothing to resume. CANON-SYNC: MEMORY.md md5 5885c782 UNCHANGED since 22:44Z — nothing new.
+- HEALTH: proof :8765 UP (200); :8766 match-loop UP (200, D7e lane, NOT touched); M.Engine :8771 /health UP; live-view :6080 200; disk 84%, quota wall CLOSED; at-inflate2 DEAD (watchdog owns relaunch — flag only); Bannon CI: NO new runs since 22:40:27Z zero-step Integrity failure — infra outage persists. VM restart #37 22:56Z.
+- LANES: Bannon D7e owns #631 + match-loop fix (Phase 3/4); WH #1861 lane quiet this run (no push 7); PA3D S6 landed. Stand down.
+- BLOCKERS (owner decisions, carried): WH #1835/#1820; CJ #429; PPWA #290/#293; PA3D #7/#8; DG #9; GRE #99; WH #377; Bannon #382/#596/#600/#625/#628/#631/#634; CJ #156/#157/#167. Plus: WH #1861 `approved-deletion` label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84% + quota wall flicker.
+- This run's sync PR (number + merge recorded in next run's addendum).
+
 ## Overnight pipeline — 2026-11-29T23:14Z (30-min run)
 - QUOTA WALL BACK this run (onset ~23:11Z; probes 23:19Z/23:24Z EDQUOT; disk 84% / 25G free — quota cap, not disk-full). No local writes landed; sync went via Git Data API from in-memory content, run record in run result + /tmp/overnight-relay-2314.md for backfill.
 - QUEUE DELTA: 0 merged BY this run. AO #1314 sync verified LANDED-VERIFIED by content (merge 781b209 == tip, merged 22:53:26Z, blobs cda0039c/8b92bf77 == local hash-object). WH #1861 head 55ba705 -> 64250a9 (Heartmind Defect 3 push 6 — live lane, draft, owner-held). Queue 89 open / 43 blocked; histogram blocked 12 / unstable 32 / clean 5 / dirty 29 (identical to 22:44Z).
@@ -6,7 +17,7 @@
 - HEALTH: proof :8765 UP (200); :8766 match-loop UP (200, D7e lane, wiring-proof running — not touched); M.Engine :8771 /health UP; live-view :6080 200; disk 84%, quota wall CLOSED again; at-inflate2 DEAD (watchdog owns relaunch — flag only); Bannon CI: NO new runs since 22:40:27Z zero-step Integrity failure — infra outage persists. Local agent-ops clone STALE (Nov 26 branch) — not committed from.
 - LANES: Bannon D7e owns #631 + match-loop fix (Phase 3/4); WH #1861 lane pushing (push 6); PA3D S6 landed. Stand down.
 - BLOCKERS (owner decisions, carried): WH #1835/#1820; CJ #429; PPWA #290/#293; PA3D #7/#8; DG #9; GRE #99; WH #377; Bannon #382/#596/#600/#625/#628/#631/#634; CJ #156/#157/#167. Plus: WH #1861 `approved-deletion` label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84% + quota wall flicker.
-- This run's sync PR (number + merge recorded in next run's addendum).
+- SYNC PR: AO #1315 (branch merge-queue-sync-20261129T2314Z), merged 23:29:42Z, merge 94c5a86 == tip; content-verified by the 23:44Z run (blobs 87f63d51/5cf3c385, sizes 6,051,667/4,735,957).
 
 ## Overnight pipeline — 2026-11-29T22:44Z (30-min run)
 - QUOTA WALL CLEARED this run (local writes work again; onset ~21:42Z, open ~22:20Z). Disk still 84% / 25G free — what-to-clear question stays open.
