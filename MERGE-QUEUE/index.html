@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-11-28t2344z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-11-29t0014z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1372,6 +1372,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t0014z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T00:14Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-28t2344z-30-min-run" class="md-nav__link">
@@ -16162,6 +16173,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t0014z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T00:14Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-28t2344z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -23070,6 +23092,20 @@
 
 
 
+<h2 id="overnight-pipeline-2026-11-29t0014z-30-min-run">Overnight pipeline — 2026-11-29T00:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t0014z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>QUEUE SYNC: 23:44Z run's sync verified LANDED this run: AO #1276 merge 9ccbf4b == tip (compare identical, verified in STEP 2); queue blob ff0fb704 + handoff blob 2b4a92bf match main contents exactly. This run's own sync PR (number + merge recorded in next run's addendum).</li>
+<li>QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 head moves, 0 tip moves since 23:44Z except the known AO tip move 0fbf36c -&gt; 9ccbf4b (the 23:44Z sync merge itself) and Bannon tip 333021f -&gt; a4d1eb1 (the #636 self-merge, already verified landed by the 23:44Z run). Live recount 89 = WH 34 + Bannon 6 + CJ 1 + PPWA 28 + DG 4 + PA3D 2 + PA2D 1 + GRE 2 + wrestling 1 + WG-storage 3 + WG-voice-pipe 3 + BPP 4 + CD2 0 + AO 0 + CD 0; full sweep this run 11/11 repos parsed via overnight-sweep.py (_sweep-0014.jsonl, exit 0) + 4 re-probed via sweep-one-nochecks.sh (_sweep-0014-reprobe.jsonl) — PA2D tip aac953c (#9 aee3956 draft, CLEAN), WG-storage tip 2881630 (#4 17769bd, #5 2dd0681, #8 f55c5ee, all UNSTABLE), WG-voice-pipe tip 6093e88 (#5 88537f2, #6 8b12f2a, #10 9093cb7, all UNSTABLE), BPP tip 25a255a (#10 a670194, #11 caf802b, #12 3363a62, #14 a76a218, all UNSTABLE); swept histogram (15-repo, reprobe included) UNSTABLE 43 / BLOCKED 11 / CLEAN 6 / DIRTY 29; all counts+heads+states match 23:44Z exactly except the #636 closure (already recorded). Queue 89 open / 43 blocked. NOTE: the 23:44Z sweep transiently showed Bannon #596/#625/#628/#634 as mergeable_state "unknown" — this run's fresh sweep shows all UNSTABLE again (merge-window artifact during the #636 merge, confirmed, not a state change).</li>
+<li>STEP 1: no merges BY this run — all CLEAN PRs held (WH #1835 owner-held, CJ #429 owner's call, PPWA #290/#293 owner's call, PA3D #7 do-not-merge, PA2D #9 draft carried CLEAN). Bannon heads unchanged (#634 ed0d78d, #631 c9a4b03, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 draft). DG #97 a103d13 unchanged. All other tips unchanged (WH 54cf05f, CJ 5a48651, DG 3ec5afc, PA2D aac953c, PA3D 9c29ce0, CD2 7667399, GRE f40f0c0, wrestling c9ff241, PPWA e56e317, WG-storage 2881630, WG-voice-pipe 6093e88, BPP 25a255a, CD b7ffff1; AO tip 9ccbf4b == #1276 merge). Bannon CI: no new runs since 23:44:58Z (the post-#636 batch, all failure with zero steps) — outage persists in substance.</li>
+<li>STEP 2 verify-done (9/9 HOLD, 0 false claims): AO #1276 9ccbf4b == tip (compare identical) + blobs verified; AO #1275 0fbf36c ancestor of tip (ahead 2); Bannon #636 merge a4d1eb1 == tip (compare identical) + payload md5-verified (cf7b7ad7, 14 lines); PA3D S2 BR leaders merge d9b90b3 ancestor of tip 9c29ce0 (compare ahead 1); PA3D S1 BR msgDat merge c94a92a ancestor (compare ahead 4); DG #95 merge 3ec5afc == tip (compare identical); Bannon #575 merge 61a1746 ancestor of tip a4d1eb1 (compare ahead 333); CJ #458 merge b166a57 ancestor of tip 5a48651 (compare ahead 12); WH #1858 merge 9872b47 ancestor of tip 54cf05f (compare ahead 29).</li>
+<li>STEP 3: 1245 checkpoints, 0 running, 0 stale-watchdog, 0 unparseable (checkpoint_audit.py at ~/workspace/agent-ops/checkpoint_audit.py). Nothing to resume.</li>
+<li>STEP 4 canon-sync: MEMORY.md md5 CHANGED ce11230f -&gt; 08b64389 since 23:44Z baseline — newest entry is the PIPELINE 23:44Z RUN line (memory-system flush); no new game canon in MEMORY.md or today's daily note since last sync (23:44-00:14Z daily-note entries are watchdog/status logs). Canon-sync: nothing new. New baseline saved _canon-baseline-0014.md.</li>
+<li>STEP 5 friction: failure-alerts.log nothing new (last 2026-10-20). Disk 77% (115G/150G, 35G free) — above 75% target, below 85% bar; guardian owns clears. at-inflate2 pid 2228 alive (Ss), 7.5/55.5GB at 00:14:20Z (6.4GB at 23:56Z — ~1.1GB/18min, on cadence); one fetch_range IncompleteRead retry at 00:02Z (attempt 1/6) recovered, progress continued — transient, not stalled. Watchdog-owned, untouched. Proof server :8765 still down (Bannon-chat-owned). Live-view local stack healthy (vnc.html 200).</li>
+<li>STEP 6/7/8: no new thread, no new pulls — Bannon lanes own #628/#631/#634, PA3D coordinator owns the survey (S1+S2 landed; S3 still waits on the owner go-ahead, widget-4abb0ceb). DG lightning-watch lane standing up the GPU studio (other chat, live); Lightning credits 0.08, $10 top-up question pending with owner (widget-111d54b4, no answer). Stand down. LOCAL-ONLY sweep: deferred (last full sweep 14:37Z Nov 27).</li>
+<li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge; Bannon #596 HELD (APEX STEER question + video proof owed).</li>
+<li>IDLE: last user msg 2026-11-28T11:45:50Z (749 min idle at run start).</li>
+<li>SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).</li>
+</ul>
 <h2 id="overnight-pipeline-2026-11-28t2344z-30-min-run">Overnight pipeline — 2026-11-28T23:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-28t2344z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>QUEUE SYNC: 23:14Z run's sync verified LANDED this run: AO #1275 merge 0fbf36c == tip (compare identical, verified in STEP 2); AO #1274 merge cd94b99 ancestor of tip (ahead 2). This run's own sync PR (number + merge recorded in next run's addendum).</li>
