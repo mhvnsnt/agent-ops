@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-11-29t0214z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-11-29t0244z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1372,6 +1372,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t0244z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T02:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-29t0214z-30-min-run" class="md-nav__link">
@@ -16217,6 +16228,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t0244z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T02:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-29t0214z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -23180,6 +23202,20 @@
 
 
 
+<h2 id="overnight-pipeline-2026-11-29t0244z-30-min-run">Overnight pipeline — 2026-11-29T02:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t0244z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>QUEUE SYNC: AO #1281 verified LANDED-VERIFIED this run by CONTENT (merge d5dd148 == tip, merged 02:19:06Z): main blobs match local git hash-object exactly — MERGE-QUEUE.md blob 3be4d9f5 (5,889,247 B), overnight-handoff.md blob 46036a0e (4,651,900 B). The merge commit touched only those 2 files (+10/+13, 0 deletions).</li>
+<li>QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 tip moves since 02:14Z except the known AO tip move f818310 -&gt; d5dd148 (the #1281 sync merge). 0 head moves. Live recount 89 = WH 34 + Bannon 6 + CJ 1 + PPWA 28 + DG 4 + PA3D 2 + PA2D 1 + GRE 2 + wrestling 1 + WG-storage 3 + WG-voice-pipe 3 + BPP 4 + CD2 0 + AO 0 + CD 0; sweep this run 7/15 via sweep-fast (_sweep-0244.jsonl) + 8 re-probed via sweep-one-nochecks.sh (_sweep-0244-reprobe.jsonl) — histogram UNSTABLE 43 / BLOCKED 11 / CLEAN 6 / DIRTY 29, identical to 02:14Z. Queue 89 open / 43 blocked.</li>
+<li>STEP 1: no merges BY this run — all CLEAN PRs held (WH #1835 owner-held, CJ #429 owner's call, PPWA #290/#293 owner's call, PA3D #7 do-not-merge, PA2D #9 draft carried CLEAN). Bannon heads unchanged: #634 ed0d78d, #631 39e86e6, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 draft. Bannon CI: no new runs since 01:58:40Z (no-deletion-guard, Autonomous Build &amp; Verify Loop, BANNON Integrity, instruction-gate — all completed FAILURE with zero steps); outage persists in substance.</li>
+<li>STEP 2 verify-done (9/9 HOLD, 0 false claims): AO #1281 d5dd148 == tip + content-verified (git hash-object match); AO #1277 eed20c0 ancestor of tip; Bannon #636 a4d1eb1 == tip; PA3D S2 BR leaders d9b90b3 ancestor of tip 9c29ce0; PA3D S1 BR msgDat c94a92a ancestor; DG #95 3ec5afc == tip; Bannon #575 61a1746 ancestor of tip a4d1eb1; CJ #458 b166a57 ancestor of tip 5a48651; WH #1858 9872b47 ancestor of tip 54cf05f.</li>
+<li>STEP 3: 1246 checkpoints, 0 running, 0 stale-watchdog, 0 unparseable (checkpoint_audit.py at agent-ops/, not tools/ — body path stale, also noted by the 02:25Z watchdog). Nothing to resume.</li>
+<li>STEP 4 canon-sync: MEMORY.md md5 CHANGED 05ba410b -&gt; eeffb762 since 02:14Z baseline — delta is the 02:14Z pipeline run entry added by the memory system (operational, NOT game canon); daily-note entries since 02:14Z are disk-guardian + watchdog runs only. No new game canon. No canon PR owed. New baseline _canon-baseline-0244.md.</li>
+<li>STEP 5 friction: failure-alerts.log nothing new (last 2026-10-20). Disk 77% (115G/150G, 35G free) — above 75% target, below 85% bar; guardian owns clears. VM RESTART #27 (boot 02:31:49Z, uptime 15 min at 02:47Z) killed at-inflate2 pid 2621 at 10.7/55.5GB; NO inflate/longtail process live at 02:47Z — longtail watchdog owns the relaunch, not relaunched yet (~16 min post-boot); guardian did not duplicate-launch. PROOF SERVER :8765 UP (HTTP 200, Bannon Engine content) — Bannon-chat-owned, not relaunched from main, not touched. M. Engine supervisor pid 1912 alive, /health UP, uptimeSec 810 (restarted 02:33Z after #27). Live-view up (Xvnc 2533, websockify 2541, ttyd 2559, vnc.html 200). No ffmpeg/blender/aria2c/wget/curl media renders running — nothing sacred touched (a guardian-owned full-workspace du scan is running, untouched).</li>
+<li>STEP 6/7/8: no new thread, no new pulls — Bannon lanes own #628/#631/#634 (wiring lane's beat (a) re-run ab24 landed on #631: react binding defect, still no get-up clip), PA3D coordinator owns the survey (S3 waits on owner go-ahead). Stand down.</li>
+<li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge.</li>
+<li>IDLE: last user msg 2026-11-28T11:45:50Z (899 min idle at run start).</li>
+<li>SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).</li>
+</ul>
 <h2 id="overnight-pipeline-2026-11-29t0214z-30-min-run">Overnight pipeline — 2026-11-29T02:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t0214z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>QUEUE SYNC: AO #1280 verified LANDED-VERIFIED this run by CONTENT (merge f818310 == tip, merged 01:51:28Z): main blobs match local git hash-object exactly — MERGE-QUEUE.md blob ca7a3c5c (5,885,735 B, md5 3c128c66), overnight-handoff.md blob 7ce016f0 (4,649,268 B, md5 f911c72d). The 01:44Z run's sync is confirmed on main; no stub risk (blob SHAs == local content hashes).</li>
