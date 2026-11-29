@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-11-29t2244z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-11-29t2314z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1372,6 +1372,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t2314z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T23:14Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-29t2244z-30-min-run" class="md-nav__link">
@@ -16580,6 +16591,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t2314z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T23:14Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-29t2244z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -23906,6 +23928,21 @@
 
 
 
+<h2 id="overnight-pipeline-2026-11-29t2314z-30-min-run">Overnight pipeline — 2026-11-29T23:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t2314z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>QUOTA WALL BACK: local writes failed again this run (onset ~23:11Z per the Dream Girl live-view watchdog 17:11 CST entry; probes 23:19Z/23:24Z both EDQUOT). Disk 84% (125G/150G, 25G free) — a quota cap, not disk-full. Wall cleared ~22:20Z, back ~23:11Z — it flickers on a ~1-2h cycle; the what-to-clear / raise-quota owner question stays open. No local writes landed this run (queue/handoff/log/sweep files all blocked); sync went via the Git Data API from in-memory content (no disk staging), and the run record lives in the run result + /tmp/overnight-relay-2314.md for next-run backfill.</li>
+<li>QUEUE SYNC: AO #1314 verified LANDED-VERIFIED this run by CONTENT (merge 781b209 == tip, merged 22:53:26Z; main contents-API SHAs cda0039c / 8b92bf77 == local git hash-object, sizes 6,046,705 / 4,733,895). This run's own sync PR (number + merge recorded in next run's addendum).</li>
+<li>QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 tip moves since 22:44Z except the known AO tip move (the 22:44Z sync merge itself). 1 head move: WH #1861 55ba705 -&gt; 64250a9 (Heartmind Defect 3 push 6 — live lane work, draft, blocked, owner-held — NOT touched). Live recount 89 = WH 34 + Bannon 6 + CJ 1 + PPWA 28 + DG 4 + PA3D 2 + PA2D 1 + GRE 2 + wrestling 1 + WG-storage 3 + WG-voice-pipe 3 + BPP 4 + CD2 0 + AO 0 + CD 0; sweep 11/11 via overnight-sweep.py (stdout capture, EXIT=0, ~3.7 min — the file redirect failed on the wall, _sweep-2314.jsonl is 0 bytes; first attempt exit=120, also wall-related) + 4 extra repos re-probed via sweep-one-nochecks.sh (byte-identical to 2244). Histogram blocked 12 / unstable 32 / clean 5 / dirty 29 — IDENTICAL to 22:44Z. Queue 89 open / 43 blocked.</li>
+<li>STEP 1: No merges — all 5 CLEAN PRs held (WH #1835 owner-held; CJ #429 owner's call; PPWA #290/#293 owner's call; PA3D #7 do-not-merge) + PA2D #9 draft CLEAN held. Bannon heads unchanged (#634 ed0d78d, #631 be2d367, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 draft). Bannon CI: NO new runs since 22:40:27Z (BANNON Integrity failure, ZERO steps, run 46319089827) — infra outage persists; red on #631 is infra, not a code verdict.</li>
+<li>STEP 2 verify-done (9/9 HOLD + 1 LANDED this run, 0 false claims): AO #1314 781b209 == tip + content-verified (blobs cda0039c/8b92bf77, sizes match); Bannon #638 merge 393cd9e ancestor of tip 63a5812 (ahead 2); CJ #458 merge b166a57 ancestor of tip 4be3cd5 (ahead 16); WH #1869 merge fa43abe ancestor of tip dc28ffa (ahead 2); CJ #465 merge 539e614 ancestor of tip 4be3cd5 (ahead 2, memory-backup sync claim); DG #97 head a103d13 unchanged, still open; PA3D tip 63a02ce unchanged (S6 holds); Bannon #631/#634 heads unchanged, still open; WH #1861 head moved 55ba705 -&gt; 64250a9 (lane push 6, not a claim failure).</li>
+<li>STEP 3: 1246 checkpoints, 1051 managed, 0 unparseable, 0 stale running (checkpoint_audit.py at agent-ops/). Nothing to resume.</li>
+<li>STEP 4 canon-sync: MEMORY.md md5 5885c782 UNCHANGED since 22:44Z (baseline _canon-baseline-2244.md md5 == current). Daily-note entries since 22:44Z are watchdog entries only (DG lane watchdog 17:02 CST, CN Gigaleak run #2087, M.Engine watchdog 17:03 CST, DG live-view watchdog 17:11/17:14 CST — tunnel down, quota wall back) — no new game canon. Canon-sync: nothing new.</li>
+<li>STEP 5: Disk 84% (25G free) + QUOTA WALL CLOSED again (see top) — no pulls. Failure-alerts nothing new (last 2026-10-20). Proof server :8765 UP (200); :8766 match-loop UP (200, D7e lane-owned, wiring-proof.cjs running pid 7447 since 23:01Z — NOT touched). M.Engine :8771 /health UP (supervisor, uptimeSec 1530, workersAlive 0 — supervisor-owned). Live-view :6080 200. at-inflate2 DEAD (0 in ps; longtail watchdog owns relaunch — flag, do not restart by hand). Local agent-ops clone is STALE (branch merge-queue-sync-20261126T2014Z, HEAD 3c117795, uncommitted mods already on main) — NOT committed from; sync went via Data API. D7e successor (6e9bec34) owns Bannon Phase 3/4 + match-loop fix; WH #1861 lane pushing (push 6).</li>
+<li>STEP 6/7/8: no new thread, no new pulls — Bannon D7e owns #631 + match-loop; WH #1861 lane owns. Stand down.</li>
+<li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge. Plus carried: WH #1861 needs owner <code>approved-deletion</code> label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84% + quota wall flicker (what-to-clear / raise-quota question).</li>
+<li>IDLE: last user msg 2026-11-29T18:42:55Z (271 min idle at run start).</li>
+<li>SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).</li>
+</ul>
 <h2 id="overnight-pipeline-2026-11-29t2244z-30-min-run">Overnight pipeline — 2026-11-29T22:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t2244z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>QUOTA WALL CLEARED: local writes work again this run (lock + log + probe writes succeeded; wall onset ~21:42Z, open ~22:20Z per the MEMORY.md D7d entry). Disk still 84% (125G/150G, 25G free) — a quota cap, not disk-full. The what-to-clear / raise-quota owner question stays open (guardian freed 0), but the wall itself is gone for now — no /tmp staging needed this run.</li>
@@ -23919,7 +23956,7 @@
 <li>STEP 6/7/8: no new thread, no new pulls — Bannon D7e owns #631 + match-loop fix + Phase 3/4; PA3D S6 landed; WH #1861 Heartmind lane actively pushing (push 5, 22:33Z). Stand down.</li>
 <li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge. Plus carried: WH #1861 needs owner <code>approved-deletion</code> label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84%. Quota wall: CLEARED this run — the what-to-clear question stays open only as disk headroom (84%).</li>
 <li>IDLE: last user msg 2026-11-29T18:42:55Z (241 min idle at run start).</li>
-<li>SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).</li>
+<li>SYNC PR: AO #1314 (branch merge-queue-sync-20261129T2244Z), merged 22:53:26Z, merge 781b209 == tip; content-verified by the 23:14Z run (blobs cda0039c/8b92bf77, sizes 6,046,705/4,733,895).</li>
 </ul>
 <h2 id="overnight-pipeline-2026-11-29t2214z-30-min-run">Overnight pipeline — 2026-11-29T22:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t2214z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
