@@ -1,3 +1,12 @@
+## Overnight pipeline — 2026-11-29T13:44Z (30-min run)
+- QUEUE DELTA: 0 merged BY this run. AO #1303 sync verified LANDED-VERIFIED by content (merge cb8b16a == tip, merged 13:20:29Z; blobs 72bbd207/b7e3ac3d == local git hash-object, sizes match; merge touched only the 2 files, +12/+9, 0 deletions). Queue 89 open / 43 blocked, unchanged. Sweep 11/11 + 4 reprobes byte-identical to 13:14Z; histogram UNSTABLE 43 / BLOCKED 11 / CLEAN 6 / DIRTY 29, identical.
+- VERIFY-DONE 13/13 HOLD + AO #1303 LANDED, 0 false claims (AO #1303, Bannon #636/#633/#575/#637, PA3D S2 BR leaders + S1 BR msgDat, DG #97, CD2 #12, CJ #458/#465, WH #1858 — all merge-commit/compare/head checks as in prior runs).
+- STEP 3: 1246 checkpoints, 0 stale running. STEP 4: no new game canon (MEMORY.md delta is the 13:14Z pipeline entry + a dead-mint line 289d869d427386, operational only).
+- STEP 5: Disk 77% (36G free). Failure-alerts nothing new. at-inflate2 pid 8798 alive, 5.4/55.5GB at 13:41:44Z, watchdog-owned, untouched. Proof server :8765 UP (200). M. Engine /health UP (uptimeSec 3606). Live-view up, new tunnel https://a960110e1b85ae.app.lhr.life/vnc.html (mint 502/502 dead ~07:43 CST); zrok still down. Bannon CI outage persists (no runs since 09:26:49Z keepalive FAILURE). VM restart #32 current (boot 12:37:21Z); restart #33 due ~14:35Z. No media processes running.
+- STEP 6/7/8: no new thread, no new pulls.
+- BLOCKED >72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge.
+- IDLE: last user msg 2026-11-28T11:45:50Z (1559 min idle at run start).
+- SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).
 ## Overnight pipeline — 2026-11-29T13:14Z (30-min run)
 - QUEUE DELTA: 0 merged BY this run. AO #1302 sync verified LANDED-VERIFIED by content (merge a7a2080 == tip, merged 12:53:07Z; blobs 7ad01181/166bf550 == local git hash-object, sizes match; merge touched only the 2 files, +13/+8, 0 deletions). Queue 89 open / 43 blocked, unchanged. Sweep 11/11 + 4 reprobes byte-identical to 12:44Z; histogram UNSTABLE 43 / BLOCKED 11 / CLEAN 6 / DIRTY 29, identical.
 - VERIFY-DONE 13/13 HOLD + AO #1302 LANDED, 0 false claims (AO #1302, Bannon #636/#633/#575/#637, PA3D S2 BR leaders + S1 BR msgDat, DG #97, CD2 #12, CJ #458/#465, WH #1858 — all merge-commit/compare/head checks as in prior runs).
