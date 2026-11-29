@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-11-29t1014z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-11-29t1044z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1372,6 +1372,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t1044z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T10:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-29t1014z-30-min-run" class="md-nav__link">
@@ -16393,6 +16404,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t1044z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T10:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-29t1014z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -23532,6 +23554,20 @@
 
 
 
+<h2 id="overnight-pipeline-2026-11-29t1044z-30-min-run">Overnight pipeline — 2026-11-29T10:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t1044z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>QUEUE SYNC: AO #1297 verified LANDED-VERIFIED this run by CONTENT (merge d1bd9130 == tip, merged 10:19:48Z): main blobs match local git hash-object exactly — MERGE-QUEUE.md blob fc770a3d (5,956,925 B), overnight-handoff.md blob 2d709853 (4,687,415 B); the merge commit touched only those 2 files (+12/+12, 0 deletions).</li>
+<li>QUEUE DELTA: 0 merged BY this run. 1 new main merge since 10:14Z: CJ #465 memory-backup-sync (539e6141, merged 10:22:54Z) — CJ tip 5a48651 -&gt; 539e614, verified by this run (merge == tip). 0 closures, 0 head moves. Live recount 89 = WH 34 + Bannon 6 + CJ 1 + PPWA 28 + DG 4 + PA3D 2 + PA2D 1 + GRE 2 + wrestling 1 + WG-storage 3 + WG-voice-pipe 3 + BPP 4 + CD2 0 + AO 0 + CD 0; sweep this run 11/11 via overnight-sweep.py (_sweep-1044.jsonl, exit 0) + 4 extra repos re-probed via sweep-one-nochecks.sh (_sweep-1044-reprobe.jsonl) — histogram UNSTABLE 43 / BLOCKED 11 / CLEAN 6 / DIRTY 29, identical to 10:14Z (CJ #429 transient UNKNOWN in the sweep, re-probed CLEAN). Queue 89 open / 43 blocked.</li>
+<li>STEP 1: no merges BY this run — all CLEAN PRs held (WH #1835 owner-held, CJ #429 owner's call, PPWA #290/#293 owner's call, PA3D #7 do-not-merge, PA2D #9 draft carried CLEAN). Bannon heads unchanged: #634 ed0d78d, #631 39e86e6, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 draft. Bannon CI: no new runs since 09:26:49Z keepalive FAILURE (zero steps) — outage persists in substance.</li>
+<li>STEP 2 verify-done (13/13 HOLD, 0 false claims): AO #1297 d1bd9130 == tip + content-verified (blob SHA == local git hash-object, sizes match, merge touched only the 2 files); Bannon #636 merge a4d1eb1 == tip (compare identical); Bannon #633 merge 333021f ancestor of tip (ahead 2); Bannon #575 merge 61a1746 ancestor of tip (ahead 333); PA3D S2 BR leaders d9b90b3 ancestor of tip 9c29ce0 (ahead 1); PA3D S1 BR msgDat c94a92a ancestor (ahead 4); DG #97 a103d13 head unchanged, still open; CD2 #12 merge f536ac0 ancestor of tip 7667399 (ahead 4); CJ #458 merge b166a57 ancestor of tip 5a48651 (ahead 14 — tip moved by the #465 merge); WH #1858 merge 9872b47 ancestor of tip 54cf05f (ahead 29); Bannon #637 merge f173109 == muse/web-upgrade tip (identical); DG CUT 001R v3 branch tools/production-line-v4 tip 7bd5ac7 unchanged since 2026-11-23 — claim HOLDS as branch-only; CJ #465 merge 539e614 == tip (memory backup sync claim HOLDS).</li>
+<li>STEP 3: 1246 checkpoints, 0 running, 0 stale-watchdog, 0 unparseable (checkpoint_audit.py). Nothing to resume.</li>
+<li>STEP 4 canon-sync: MEMORY.md md5 CHANGED 41494554 -&gt; d798f7b0 since 10:14Z baseline — delta is exactly the 10:14Z pipeline run entry + memory backup sync entry + VM restart #31 entry added by the memory system, plus one mint line added to the restart #29 entry (operational, NOT game canon); daily-note entries since 10:14Z are watchdog runs only. No new game canon. No canon PR owed. New baseline _canon-baseline-1044.md + _canon-baseline-1044-note.md.</li>
+<li>STEP 5 friction: failure-alerts.log nothing new (last 2026-10-20). Disk 77% (114G/150G, 36G free) — above 75% target, below 85% bar; guardian owns clears. at-inflate2 pid 32187 DIED with restart #31 (was 12.9/55.5GB at 10:33:27Z; log shows a fetch_range IncompleteRead retry at 10:34:56Z mid-flight); longtail watchdog owns the relaunch (fires every 20 min, next ~10:51Z) — restarts from 0 by design, NOT a kill; NOT yet relaunched at 10:48Z, next run re-checks. PROOF SERVER :8765 UP (HTTP 200 verified by this run) — Bannon-chat-owned, not touched. M. Engine supervisor /health UP, uptimeSec 583 at 10:48Z (pid 2503, restarted 10:38Z after #31, 0 workers). Live-view up (vnc.html 200; Xvnc 1832 / websockify 1840 / ttyd 1863, restarted 10:37Z; live-view watchdog 04:47 CST pass, new tunnel https://bd809a8bf0d564.app.lhr.life/vnc.html); zrok still down (no ~/.zrok environment; fix choice widget-3177c375 still in front of him). No ffmpeg/blender/aria2c/wget/curl media renders running — nothing sacred touched. VM RESTART #31 current (boot 10:34:23Z, ~2h01m after #30, on cadence); restart #32 due ~12:30Z.</li>
+<li>STEP 6/7/8: no new thread, no new pulls — Bannon lanes own #628/#631/#634 (wiring lane's beat (a) must not re-run until binding fix lands; D4 proof lane running), PA3D coordinator owns the survey (S3 waits on owner go-ahead). Stand down.</li>
+<li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge.</li>
+<li>IDLE: last user msg 2026-11-28T11:45:50Z (1378 min idle at run start).</li>
+<li>SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).</li>
+</ul>
 <h2 id="overnight-pipeline-2026-11-29t1014z-30-min-run">Overnight pipeline — 2026-11-29T10:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t1014z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>QUEUE SYNC: AO #1296 verified LANDED-VERIFIED this run by CONTENT (merge 38ddfc9d == tip, merged 09:49:59Z): main blobs match local git hash-object exactly — MERGE-QUEUE.md blob 21438082 (5,952,558 B), overnight-handoff.md blob 9c13ac2a (4,683,048 B); the merge commit touched only those 2 files (+12/+8, 0 deletions).</li>
