@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-11-29t2144z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-11-29t2214z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1372,6 +1372,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t2214z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T22:14Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-29t2144z-30-min-run" class="md-nav__link">
@@ -16558,6 +16569,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-29t2214z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-29T22:14Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-29t2144z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -23862,6 +23884,21 @@
 
 
 
+<h2 id="overnight-pipeline-2026-11-29t2214z-30-min-run">Overnight pipeline — 2026-11-29T22:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t2214z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>QUOTA WALL (PERSISTS, 3rd run): ALL writes under /home/hatch fail <code>Disk quota exceeded</code> (EDQUOT), re-tested 22:14-22:18Z (lock touch, log append, memory-note append all fail as root; /tmp tmpfs writable). Disk 84% (125G/150G, 25G free) — a quota cap, NOT disk-full. Onset ~21:42Z. Lock used /tmp/overnight-pipeline.lock (this run). WORKAROUND (same as 21:44Z run): /tmp transient staging + Git Data API sync (_sync-queue.py) — queue/handoff still land on main via API; /tmp copies deleted after sync. Daily note ~/memory/2026-11-29.md unwritable by this run — this run's record lives in the queue/handoff sync PR + run result. OWNER DECISION STILL NEEDED: what to clear (disk guardian 15:34 CST run freed 0, no gate-clearable target) or whether the quota can be raised — until then every local-write pipeline is degraded.</li>
+<li>QUEUE SYNC: AO #1312 verified LANDED-VERIFIED this run by CONTENT (merge 7096235 == tip, merged 21:56:40Z; merge-tree blobs MERGE-QUEUE.md 946dc70b 6,036,653 B + overnight-handoff.md a91e4ddc 4,729,463 B == main contents-API SHAs/sizes; merge touched only those 2 files). This run's own sync PR (number + merge recorded in next run's addendum).</li>
+<li>QUEUE DELTA: 0 merged BY this run. 1 NEW main landing (not by this run): AO #1312 sync merge (7096235, 21:56:40Z). 1 head move: WH #1861 029df33 -&gt; 578d63c (Heartmind Defect 3 push 4, 22:06:42Z — live lane work, draft, blocked, owner-held — NOT touched). 0 new opens, 0 closures. Live recount 89 = WH 34 + Bannon 6 + CJ 1 + PPWA 28 + DG 4 + PA3D 2 + PA2D 1 + GRE 2 + wrestling 1 + WG-storage 3 + WG-voice-pipe 3 + BPP 4 + CD2 0 + AO 0 + CD 0; sweep 11/11 via overnight-sweep.py (_sweep-2214.jsonl, exit 0, ~3.2 min) + 4 extra repos re-probed via sweep-one-nochecks.sh (byte-identical to 2044). Histogram blocked 12 / unstable 32 / clean 5 / dirty 29 — IDENTICAL to 21:44Z. Queue 89 open / 43 blocked.</li>
+<li>STEP 1: No merges — all 5 CLEAN PRs held (WH #1835 owner-held; CJ #429 owner's call; PPWA #290/#293 owner's call; PA3D #7 do-not-merge) + PA2D #9 draft CLEAN held. Bannon heads unchanged (#634 ed0d78d, #631 be2d367, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 draft). Bannon CI: NO new runs since 20:33:41Z drive-sync failure — infra outage persists; red on #631 is infra, not a code verdict.</li>
+<li>STEP 2 verify-done (8/8 HOLD + 1 LANDED this run, 0 false claims): AO #1312 7096235 == tip + content-verified (blobs 946dc70b/a91e4ddc, sizes match); WH tip dc28ffa unchanged (#1869 fa43abe / #1870 dc28ffa hold); Bannon tip 63a5812 unchanged; CJ tip 4be3cd5 unchanged; PA3D tip 63a02ce unchanged (S6 holds); DG #97 head a103d13 unchanged, still open; Bannon #631 head be2d367 + #634 ed0d78d unchanged, still open; WH #1861 head moved 029df33 -&gt; 578d63c (lane work, not a claim failure).</li>
+<li>STEP 3: 1246 checkpoints, 1051 managed, 0 unparseable, 0 stale running (checkpoint_audit.py at agent-ops/). Nothing to resume.</li>
+<li>STEP 4 canon-sync: MEMORY.md md5 68d26288 unchanged since 21:44Z baseline — no new owner canon (last owner msg 18:42:55Z). No canon PR owed.</li>
+<li>STEP 5: Disk 84% (25G free) + QUOTA WALL (see top) — no pulls. Failure-alerts nothing new (last 2026-10-20). Proof server :8765 UP (200 at 22:16Z — recovered from the 21:44Z flap). M.Engine :8771 404 on / (listening, same as before). Live-view :6080 200. at-inflate2 DEAD (restarted 21:32Z pid 130150, gone by 22:16Z — longtail watchdog owns relaunch; flag, do not restart by hand). D7c baseline run node pid 93048 ALIVE but frames STILL stuck at 152 on disk (last frame write 21:39Z; run.log advanced to frame 310 by 22:03Z, 2 frames lost to disk errors) — quota wall still eating its output; lane-owned, NOT touched; its proof cannot be trusted until the wall clears. VM restart #36 current (boot 20:32Z); #37 due ~22:35Z.</li>
+<li>STEP 6/7/8: no new thread, no new pulls — quota wall bars local staging; Bannon D7c lane owns the match-loop fix; PA3D S6 landed; WH #1861 Heartmind lane actively pushing (push 4, 22:06Z). Stand down.</li>
+<li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge. Plus carried: WH #1861 needs owner <code>approved-deletion</code> label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84%. NEW/CARRIED: quota wall blocks all local writes (owner decision: what to clear / raise quota).</li>
+<li>IDLE: last user msg 2026-11-29T18:42:55Z (212 min idle at run start).</li>
+<li>SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).</li>
+</ul>
 <h2 id="overnight-pipeline-2026-11-29t2144z-30-min-run">Overnight pipeline — 2026-11-29T21:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-29t2144z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>QUOTA WALL (NEW, TOP FINDING): ALL writes under /home/hatch fail <code>Disk quota exceeded</code> (EDQUOT) for this run, as root, tested 21:44–21:49Z (touch + append both fail; /tmp tmpfs still writable). Disk 84% / 25G free — this is a quota cap, NOT disk-full. Onset ~21:42Z: D7c proof-run frames flatlined at 152 on disk from check 11 onward (see STEP 5). Lock file could NOT be created in agent-ops (used /tmp/overnight-pipeline.lock instead); overnight-log.md could NOT be appended; MERGE-QUEUE.md/handoff could NOT be updated locally. WORKAROUND USED: /tmp transient staging + Git Data API sync (_sync-queue.py) — the queue sync still lands on main via API; /tmp copies deleted after sync. The daily note ~/memory/2026-11-29.md is likewise unwritable by this run — this run's record lives in the queue/handoff sync PR + the run result. OWNER DECISION NEEDED: what to clear (disk guardian 15:34 CST run freed 0, no gate-clearable target) or whether the quota can be raised — until then every local-write pipeline is degraded.</li>
