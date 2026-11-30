@@ -1,3 +1,13 @@
+## Overnight pipeline — 2026-11-30T00:14Z (30-min run)
+- QUOTA WALL OPEN this run (writes work; was closed 23:44Z, opened ~23:55Z). Disk 84% / 25G free.
+- QUEUE DELTA: 0 merged BY this run. AO #1316 sync verified LANDED-VERIFIED by content (merge 9a437ea == tip, merged 23:54:11Z, blobs c82bb36d/22cf9a25). WH #1861 head 64250a9 -> 8e47203 (Heartmind Defect 3 push 8, 23:51:04Z — live lane, draft, owner-held). Queue 89 open / 43 blocked; histogram clean 6 / blocked 12 / dirty 28 / unstable 43.
+- VERIFY-DONE 9/9 HOLD + 1 LANDED this run, 0 false claims (AO #1316, WH #1869, Bannon #638/#631/#634, CJ #458/#465, WH #1861 push 8, DG #97, PA3D S6).
+- CHECKPOINTS: 1246, 0 running, 0 stale-watchdog — nothing to resume. CANON-SYNC: MEMORY.md md5 5885c782 UNCHANGED since 22:44Z — nothing new.
+- HEALTH: proof :8765 UP (200); :8766 match-loop UP (200, D7e lane, NOT touched); M.Engine :8771 /health UP (200); live-view :6080 200; disk 84%, quota wall OPEN; at-inflate2 ALIVE (pid 80566, started Nov 29 — was flagged DEAD; relaunched); Bannon CI: NEW Integrity run 46325979509 23:56:20Z zero-step failure — infra outage persists. VM restart #37 22:56Z.
+- LANES: Bannon D7e owns #631 + match-loop fix; WH #1861 lane pushing (push 8); PA3D S6 landed. Stand down.
+- BLOCKERS (owner decisions, carried): WH #1835/#1820; CJ #429; PPWA #290/#293; PA3D #7/#8; DG #9; GRE #99; WH #377; Bannon #382/#596/#600/#625/#628/#631/#634; CJ #156/#157/#167. Plus: WH #1861 `approved-deletion` label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84% + quota wall flicker.
+- This run's sync PR (number + merge recorded in next run's addendum).
+
 ## Overnight pipeline — 2026-11-29T23:44Z (30-min run)
 - QUOTA WALL CLOSED this run (lock touch, new-file probe, log append all EDQUOT; the 23:44:27Z started line landed before it re-closed — flickers ~1-2h). Backfill of the 23:14Z log line + daily-note entry still pending (relay kept at /tmp/overnight-relay-2314.md); 23:14 record lives on main via AO #1315. Sync via Git Data API from in-memory content.
 - VM RESTART #37 LANDED 22:56Z (boot Nov 29 22:56).
@@ -7,7 +17,7 @@
 - HEALTH: proof :8765 UP (200); :8766 match-loop UP (200, D7e lane, NOT touched); M.Engine :8771 /health UP; live-view :6080 200; disk 84%, quota wall CLOSED; at-inflate2 DEAD (watchdog owns relaunch — flag only); Bannon CI: NO new runs since 22:40:27Z zero-step Integrity failure — infra outage persists. VM restart #37 22:56Z.
 - LANES: Bannon D7e owns #631 + match-loop fix (Phase 3/4); WH #1861 lane quiet this run (no push 7); PA3D S6 landed. Stand down.
 - BLOCKERS (owner decisions, carried): WH #1835/#1820; CJ #429; PPWA #290/#293; PA3D #7/#8; DG #9; GRE #99; WH #377; Bannon #382/#596/#600/#625/#628/#631/#634; CJ #156/#157/#167. Plus: WH #1861 `approved-deletion` label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84% + quota wall flicker.
-- This run's sync PR (number + merge recorded in next run's addendum).
+- This run's sync PR: AO #1316 (branch merge-queue-sync-20261129T2344Z), merged 23:54:11Z, merge 9a437ea == tip; content-verified by the 00:14Z run (blobs c82bb36d/22cf9a25).
 
 ## Overnight pipeline — 2026-11-29T23:14Z (30-min run)
 - QUOTA WALL BACK this run (onset ~23:11Z; probes 23:19Z/23:24Z EDQUOT; disk 84% / 25G free — quota cap, not disk-full). No local writes landed; sync went via Git Data API from in-memory content, run record in run result + /tmp/overnight-relay-2314.md for backfill.
