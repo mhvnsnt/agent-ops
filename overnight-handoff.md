@@ -1,3 +1,13 @@
+## Overnight pipeline — 2026-11-30T00:44Z (30-min run)
+- QUOTA WALL FLICKERING this run (writes worked 00:44–00:54Z, but the 00:40Z pulse recorded CLOSED at 00:27Z/00:30Z — EDQUOT on a 72MB zip copy; Heartmind lane has appends staged in /tmp pending the wall opening). Disk 84% / 25G free. VM RESTART #38 LANDED ~00:41Z.
+- QUEUE DELTA: 0 merged BY this run. AO #1317 sync verified LANDED-VERIFIED by content (merge 935dcce == tip, merged 00:24:13Z, blobs b7e7df52/ec7bf595, sizes 6,059,835/4,739,904). WH #1861 head 8e47203 -> f217f0d (Heartmind Defect 3 push 9, 00:30:32Z — per-sim-step sampling driver staged, player now visible in combat frames, invisible-player defect fixed per the 00:40Z pulse; live lane, draft, owner-held). Queue 89 open / 43 blocked; histogram clean 6 / blocked 12 / dirty 29 / unstable 42 (sweep file identical to 23:44Z; the 00:14Z "dirty 28 / unstable 43" note was a miscount).
+- VERIFY-DONE 9/9 HOLD + 1 LANDED this run, 0 false claims (AO #1317, WH #1869, Bannon #638/#631/#634, CJ #458/#465, WH #1861 push 9, DG #97, PA3D S6).
+- CHECKPOINTS: 1246, 0 running, 0 stale-watchdog — nothing to resume. CANON-SYNC: MEMORY.md md5 5885c782 UNCHANGED since 22:44Z — nothing new.
+- HEALTH: proof :8765 UP (200); :8766 match-loop UP (200, D7e lane, NOT touched); M.Engine :8771 /health UP (200, uptimeSec 69 post-restart #38); live-view :6080 200 (DG watchdog restarted all three servers 18:42 CST + new tunnel https://4fe3873d31a16d.app.lhr.life/vnc.html; zrok still down); disk 84%, quota wall FLICKERING; at-inflate2 DEAD (was pid 80566 at 00:14Z; restart #38 killed it — watchdog owns relaunch, flag only); Bannon CI: NEW Keepalive run 46329232170 00:29:49Z failure (Render daemon ping — infra); Integrity still 46325979509 23:56:20Z zero-step failure — infra outage persists.
+- LANES: Bannon D7e owns #631 + match-loop fix (checkpoint 00:31Z fresh); WH #1861 lane pushing (push 9, player-visible fix staged); PA3D S6 landed. Stand down.
+- BLOCKERS (owner decisions, carried): WH #1835/#1820; CJ #429; PPWA #290/#293; PA3D #7/#8; DG #9; GRE #99; WH #377; Bannon #382/#596/#600/#625/#628/#631/#634; CJ #156/#157/#167. Plus: WH #1861 `approved-deletion` label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84% + quota wall flicker.
+- This run's sync PR (number + merge recorded in next run's addendum).
+
 ## Overnight pipeline — 2026-11-30T00:14Z (30-min run)
 - QUOTA WALL OPEN this run (writes work; was closed 23:44Z, opened ~23:55Z). Disk 84% / 25G free.
 - QUEUE DELTA: 0 merged BY this run. AO #1316 sync verified LANDED-VERIFIED by content (merge 9a437ea == tip, merged 23:54:11Z, blobs c82bb36d/22cf9a25). WH #1861 head 64250a9 -> 8e47203 (Heartmind Defect 3 push 8, 23:51:04Z — live lane, draft, owner-held). Queue 89 open / 43 blocked; histogram clean 6 / blocked 12 / dirty 28 / unstable 43.
@@ -6,7 +16,7 @@
 - HEALTH: proof :8765 UP (200); :8766 match-loop UP (200, D7e lane, NOT touched); M.Engine :8771 /health UP (200); live-view :6080 200; disk 84%, quota wall OPEN; at-inflate2 ALIVE (pid 80566, started Nov 29 — was flagged DEAD; relaunched); Bannon CI: NEW Integrity run 46325979509 23:56:20Z zero-step failure — infra outage persists. VM restart #37 22:56Z.
 - LANES: Bannon D7e owns #631 + match-loop fix; WH #1861 lane pushing (push 8); PA3D S6 landed. Stand down.
 - BLOCKERS (owner decisions, carried): WH #1835/#1820; CJ #429; PPWA #290/#293; PA3D #7/#8; DG #9; GRE #99; WH #377; Bannon #382/#596/#600/#625/#628/#631/#634; CJ #156/#157/#167. Plus: WH #1861 `approved-deletion` label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84% + quota wall flicker.
-- This run's sync PR (number + merge recorded in next run's addendum).
+- This run's sync PR: AO #1317 (branch merge-queue-sync-20261130T0014Z), merged 00:24:13Z, merge 935dcce == tip; content-verified by the 00:44Z run (blobs b7e7df52/ec7bf595, sizes 6,059,835/4,739,904).
 
 ## Overnight pipeline — 2026-11-29T23:44Z (30-min run)
 - QUOTA WALL CLOSED this run (lock touch, new-file probe, log append all EDQUOT; the 23:44:27Z started line landed before it re-closed — flickers ~1-2h). Backfill of the 23:14Z log line + daily-note entry still pending (relay kept at /tmp/overnight-relay-2314.md); 23:14 record lives on main via AO #1315. Sync via Git Data API from in-memory content.
