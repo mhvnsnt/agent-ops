@@ -1,3 +1,12 @@
+## Overnight pipeline — 2026-11-30T01:14Z (30-min run)
+- QUEUE DELTA: 0 merged BY this run. AO #1318 sync verified LANDED-VERIFIED by content (merge 7d4a867 == tip, merged 00:58:59Z, blobs 117cf8ba/b75ad892, sizes 6,064,909/4,742,481). WH #1861 head f217f0d -> 287d161 (Heartmind Defect 3 push 10, live lane, draft, owner-held). Queue 89 open / 43 blocked; histogram clean 6 / blocked 12 / dirty 29 / unstable 42 (identical to 00:44Z).
+- VERIFY-DONE 9/9 HOLD + 1 LANDED this run, 0 false claims (AO #1318, WH #1869, Bannon #638/#631/#634, CJ #458/#465, WH #1861 push 10, DG #97, PA3D tip).
+- CHECKPOINTS: 1246, 0 running, 0 stale-watchdog — nothing to resume. CANON-SYNC: MEMORY.md md5 5885c782 UNCHANGED since 22:44Z — nothing new.
+- HEALTH: proof :8765 UP (200); :8766 UP (200, D7e lane, NOT touched); M.Engine :8771 /health UP (200); live-view :6080 200 (zrok still down); disk 84%; at-inflate2 pid 5781 ALIVE (relaunched post-restart #38 — resolves 00:44Z DEAD flag); Bannon CI: no new runs since 00:29:49Z Keepalive failure; Integrity still 23:56:20Z zero-step failure — infra outage persists.
+- LANES: Bannon D7e owns #631 + match-loop fix; WH #1861 lane pushing (push 10). Stand down.
+- BLOCKERS (owner decisions, carried): WH #1835/#1820; CJ #429; PPWA #290/#293; PA3D #7/#8; DG #9; GRE #99; WH #377; Bannon #382/#596/#600/#625/#628/#631/#634; CJ #156/#157/#167. Plus: WH #1861 `approved-deletion` label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84% + quota wall flicker.
+- This run's sync PR (number + merge recorded in next run's addendum).
+
 ## Overnight pipeline — 2026-11-30T00:44Z (30-min run)
 - QUOTA WALL FLICKERING this run (writes worked 00:44–00:54Z, but the 00:40Z pulse recorded CLOSED at 00:27Z/00:30Z — EDQUOT on a 72MB zip copy; Heartmind lane has appends staged in /tmp pending the wall opening). Disk 84% / 25G free. VM RESTART #38 LANDED ~00:41Z.
 - QUEUE DELTA: 0 merged BY this run. AO #1317 sync verified LANDED-VERIFIED by content (merge 935dcce == tip, merged 00:24:13Z, blobs b7e7df52/ec7bf595, sizes 6,059,835/4,739,904). WH #1861 head 8e47203 -> f217f0d (Heartmind Defect 3 push 9, 00:30:32Z — per-sim-step sampling driver staged, player now visible in combat frames, invisible-player defect fixed per the 00:40Z pulse; live lane, draft, owner-held). Queue 89 open / 43 blocked; histogram clean 6 / blocked 12 / dirty 29 / unstable 42 (sweep file identical to 23:44Z; the 00:14Z "dirty 28 / unstable 43" note was a miscount).
