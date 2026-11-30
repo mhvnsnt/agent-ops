@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-11-30t0114z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-11-30t0144z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1372,6 +1372,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-30t0144z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-30T01:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-30t0114z-30-min-run" class="md-nav__link">
@@ -16635,6 +16646,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-11-30t0144z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-11-30T01:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-30t0114z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -24016,9 +24038,23 @@
 
 
 
+<h2 id="overnight-pipeline-2026-11-30t0144z-30-min-run">Overnight pipeline — 2026-11-30T01:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-30t0144z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>QUOTA WALL CLOSED 01:51-01:55Z (all disk writes EDQUOT; full overnight-sweep.py timed out exit 120 with 0 lines after ~20 min — API too slow for per-PR check-runs; route-switched to sweep-one-nochecks.sh per repo to stdout, 15/15 repos, ~2 min; wall REOPENED ~01:55Z, sweep file + this entry written to disk normally). Disk 84% (125G/150G, 25G free) — a quota cap, not disk-full.</li>
+<li>QUEUE SYNC: AO #1319 verified LANDED-VERIFIED this run by CONTENT (merge b2112b17 == tip, merged 01:30:50Z; main blobs a813b0cb / 3458c128 == local git hash-object, sizes 6,067,975 / 4,744,148). This run's own sync PR (number + merge recorded in next run's addendum).</li>
+<li>QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 tip moves since 01:14Z except the known AO tip move (the #1319 sync merge itself). 1 head move: WH #1861 287d161 -&gt; 8c0ea45 (Heartmind Defect 3 push 11, 01:32:50Z, live lane work, draft, blocked, owner-held — NOT touched). Live recount 89 = WH 34 + Bannon 6 + CJ 1 + PPWA 28 + DG 4 + PA3D 2 + PA2D 1 + GRE 2 + wrestling 1 + WG-storage 3 + WG-voice-pipe 3 + BPP 4 + CD2 0 + AO 0 + CD 0; sweep 15/15 via sweep-one-nochecks.sh to stdout (_sweep-0144.jsonl, exit 0, ~2 min; mergeStateStatus only this run, no check-runs). Histogram clean 6 / blocked 12 / dirty 29 / unstable 42 — IDENTICAL to 01:14Z. Queue 89 open / 43 blocked.</li>
+<li>STEP 1: No merges — all 6 CLEAN PRs held (WH #1835 owner-held; CJ #429 owner's call; PPWA #290/#293 owner's call; PA3D #7 do-not-merge) + PA2D #9 draft CLEAN held. Bannon heads unchanged (#634 ed0d78d, #631 be2d367, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 draft).</li>
+<li>STEP 2 verify-done (9/9 HOLD + 1 LANDED this run, 0 false claims): AO #1319 b2112b17 == tip + content-verified (blobs a813b0cb/3458c128, sizes match); WH #1869 merge fa43abe ancestor of tip dc28ffa (ahead 2); Bannon #638 merge 393cd9e ancestor of tip 63a5812 (ahead 2); CJ #458 merge b166a57 ancestor of tip 4be3cd5 (ahead 16); CJ #465 merge 539e614 ancestor of tip 4be3cd5 (ahead 2); DG #97 head a103d13 unchanged, still open; PA3D tip 63a02ce unchanged; Bannon #631 head be2d367 + #634 ed0d78d unchanged, still open; WH #1861 head moved 287d161 -&gt; 8c0ea45 (lane push 11, not a claim failure).</li>
+<li>STEP 3: 1246 checkpoints, 1051 managed, 0 unparseable, 0 stale running (checkpoint_audit.py). Nothing to resume.</li>
+<li>STEP 4 canon-sync: MEMORY.md md5 5885c782 UNCHANGED since 22:44Z — nothing new.</li>
+<li>STEP 5: Disk 84% (25G free) + QUOTA WALL CLOSED 01:51-01:55Z then reopened (see top). Failure-alerts nothing new (last 2026-10-20). Proof servers all UP (200): :8765, :8766, :8771/health, :6080. at-inflate2 pid 5781 ALIVE (longtail watchdog relaunched post-restart #38). Bannon CI: no new runs since 00:29:49Z Keepalive failure (Render daemon ping — infra); Integrity still 46325979509 23:56:20Z zero-step failure — infra outage persists. No ffmpeg/blender/aria2c running — nothing sacred touched. (The <code>du -sh</code> workspace scan seen 01:45Z is another lane's disk scan, not media — untouched.)</li>
+<li>STEP 6/7/8: no new thread, no new pulls — Bannon D7e owns #631 + match-loop fix; WH #1861 lane pushing (push 11). Stand down.</li>
+<li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge.</li>
+<li>IDLE: last user msg 2026-11-29T18:42:55Z (~421 min idle at run start). VM uptime 1h05m at 01:45Z (restart #38 ~00:41Z, carried).</li>
+</ul>
 <h2 id="overnight-pipeline-2026-11-30t0114z-30-min-run">Overnight pipeline — 2026-11-30T01:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-30t0114z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
-<li>QUEUE SYNC: AO #1318 verified LANDED-VERIFIED this run by CONTENT (merge 7d4a867 == tip, merged 00:58:59Z; main blobs 117cf8ba / b75ad892 == local git hash-object, sizes 6,064,909 / 4,742,481). This run's own sync PR (number + merge recorded in next run's addendum).</li>
+<li>QUEUE SYNC: AO #1318 verified LANDED-VERIFIED this run by CONTENT (merge 7d4a867 == tip, merged 00:58:59Z; main blobs 117cf8ba / b75ad892 == local git hash-object, sizes 6,064,909 / 4,742,481). This run's sync PR: AO #1319 (branch merge-queue-sync-20261130T0114Z), merged 01:30:50Z, merge b2112b17 == tip; content-verified by the 01:44Z run (blobs a813b0cb/3458c128, sizes 6,067,975/4,744,148).</li>
 <li>QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 tip moves since 00:44Z except the known AO tip move (the #1318 sync merge itself). 1 head move: WH #1861 f217f0d -&gt; 287d161 (Heartmind Defect 3 push 10, live lane work, draft, blocked, owner-held — NOT touched). Live recount 89 = WH 34 + Bannon 6 + CJ 1 + PPWA 28 + DG 4 + PA3D 2 + PA2D 1 + GRE 2 + wrestling 1 + WG-storage 3 + WG-voice-pipe 3 + BPP 4 + CD2 0 + AO 0 + CD 0; sweep 11/11 via overnight-sweep.py (_sweep-0114.jsonl, exit 0, ~7.5 min — API slow this run) + 4 re-probed via sweep-one-nochecks.sh (_sweep-0114-reprobe.jsonl). Histogram clean 6 / blocked 12 / dirty 29 / unstable 42 — IDENTICAL to 00:44Z. Queue 89 open / 43 blocked.</li>
 <li>STEP 1: No merges — all 6 CLEAN PRs held (WH #1835 owner-held; CJ #429 owner's call; PPWA #290/#293 owner's call; PA3D #7 do-not-merge) + PA2D #9 draft CLEAN held. Bannon heads unchanged (#634 ed0d78d, #631 be2d367, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 draft).</li>
 <li>STEP 2 verify-done (9/9 HOLD + 1 LANDED this run, 0 false claims): AO #1318 7d4a867 == tip + content-verified (blobs 117cf8ba/b75ad892, sizes match); WH #1869 merge fa43abe ancestor of tip dc28ffa; Bannon #638 merge 393cd9e ancestor of tip 63a5812; CJ #458 merge b166a57 + #465 merge 539e614 ancestor of tip 4be3cd5; DG #97 head a103d13 unchanged, still open; PA3D tip 63a02ce unchanged; Bannon #631 head be2d367 + #634 ed0d78d unchanged, still open; WH #1861 head moved f217f0d -&gt; 287d161 (lane push 10, not a claim failure).</li>
@@ -24043,7 +24079,7 @@
 <li>STEP 6/7/8: no new thread, no new pulls — Bannon D7e owns #631 + match-loop fix (checkpoint 00:31Z fresh); WH #1861 lane pushing (push 9, player-visible fix staged); PA3D S6 landed. Stand down.</li>
 <li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge; Bannon #596 HELD (APEX STEER question + video proof + missing tests); Bannon #625 owner-held; #628 BLOCKED-ci-outage (lane active); #631 BLOCKED-ci-outage + stacked on #628; DG #97 BLOCKED-ci-outage; Bannon #634 UNSTABLE (CI outage). Plus carried: WH #1861 needs owner <code>approved-deletion</code> label tap (asked 13:41 CST, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead; disk 84% + quota wall flicker (what-to-clear / raise-quota question).</li>
 <li>IDLE: last user msg 2026-11-29T18:42:55Z (361 min idle at run start).</li>
-<li>SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).</li>
+<li>SYNC PR: AO #1318 (branch merge-queue-sync-20261130T0044Z), merged 00:58:59Z, merge 7d4a867 == tip; content-verified by the 01:14Z run (blobs 117cf8ba/b75ad892, sizes 6,064,909/4,742,481).</li>
 </ul>
 <h2 id="overnight-pipeline-2026-11-30t0014z-30-min-run">Overnight pipeline — 2026-11-30T00:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-30t0014z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
