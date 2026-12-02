@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-11-30t0144z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-12-02t0018z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1372,6 +1372,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-02t0018z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-02T00:18Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-30t0144z-30-min-run" class="md-nav__link">
@@ -16646,6 +16657,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-02t0018z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-02T00:18Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-11-30t0144z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -24038,6 +24060,23 @@
 
 
 
+<h2 id="overnight-pipeline-2026-12-02t0018z-30-min-run">Overnight pipeline — 2026-12-02T00:18Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-12-02t0018z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>TOKEN OUTAGE EXPLAINED THE ~22H GAP: every overnight-idle-pipeline run since Nov 30 02:01Z was SKIPPED — "account is out of tokens for this period" (cron.runs: 13:44, 14:14, 14:44, 15:14, 15:44, 16:14, 16:44, 17:14, 17:44 CST Dec 1 all skipped). This 18:14 CST run is the first to actually start since the outage; tokens evidently back. No log lines / no deliveries during the outage — the queue simply went unswept for ~22h, nothing was lost (state re-derived live this run).</li>
+<li>IDLE CHECK DEGRADED: muse.db idle query TIMED OUT x3 this run (statement timeout on runtime.messages — the scan never returns). Idle established instead by corroboration: last verified user msg 2026-11-29T18:42:55Z (per 2026-11-30T01:44Z run's successful query); main-chat newest 10 turns + all 3 running side chats show zero user turns since Nov 29 (only cron deliveries + assistant messages; the 18:04 CST proactive delivery was agent-initiated, unanswered); no user activity in Nov 30 / Dec 1 daily notes. ~29.5h idle at run start. The db timeout is a standing defect — Step 0's prescribed check is currently blind; next runs should retry the query and, if it still times out, use the same chat-read corroboration and flag it.</li>
+<li>QUOTA WALL OPEN this run (lock touch, log append, sweep + baseline writes all worked). Disk 84% (125G/150G, 25G free) — a quota cap, not disk-full.</li>
+<li>QUEUE SYNC: AO #1320 verified LANDED-VERIFIED this run by CONTENT (merge b130825 == tip, merged 02:01Z Nov 30, parents b2112b1+4ec849b; main blobs 209c11cc / 20ccc95a == local git hash-object, sizes 6,071,821 / 4,746,287). This run's own sync PR (number + merge recorded in next run's addendum).</li>
+<li>QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 tip moves since 01:44Z except the known AO tip move (the #1320 sync merge itself). 1 head move: WH #1861 8c0ea45 -&gt; 5d0ec8e (Heartmind Defect 3 push 13, Nov 30 05:15 CST — gate red, heartmind-e2e FAILED again, 0 throws landed, blackout reproduced with zero throws; MEMORY: do NOT merge at 5d0ec8e7, last fully-green head 8c0ea45f; live lane work, draft, owner-held — NOT touched). Live recount 89 = WH 34 + Bannon 6 + CJ 1 + PPWA 28 + DG 4 + PA3D 2 + PA2D 1 + GRE 2 + wrestling 1 + WG-storage 3 + WG-voice-pipe 3 + BPP 4 + CD2 0 + AO 0 + CD 0; sweep 15/15 via sweep-one-nochecks.sh (_sweep-20261202T0018Z.jsonl, exit 0, ~100s; mergeStateStatus only, no check-runs). Histogram clean 6 / blocked 12 / dirty 29 / unstable 42 — IDENTICAL to 01:44Z. Queue 89 open / 43 blocked.</li>
+<li>STEP 1: No merges — all 6 CLEAN PRs held (WH #1835 owner-held; CJ #429 owner's call; PPWA #290/#293 owner's call; PA3D #7 do-not-merge) + PA2D #9 draft CLEAN held. Bannon heads unchanged (#634 ed0d78d, #631 be2d367, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 draft).</li>
+<li>STEP 2 verify-done (9/9 HOLD + 1 LANDED this run, 0 false claims): AO #1320 b130825 == tip + content-verified (blobs 209c11cc/20ccc95a, sizes match); WH #1869 merge fa43abe ancestor of tip dc28ffa (ahead 2); Bannon #638 merge 393cd9e ancestor of tip 63a5812 (ahead 2); CJ #458 merge b166a57 ancestor of tip 4be3cd5 (ahead 16); CJ #465 merge 539e614 ancestor of tip 4be3cd5 (ahead 2); DG #97 head a103d13 unchanged, still open; PA3D tip 63a02ce unchanged; Bannon #631 head be2d367 + #634 ed0d78d unchanged, still open; WH #1861 head moved 8c0ea45 -&gt; 5d0ec8e (push 13, not a claim failure).</li>
+<li>STEP 3: 1246 checkpoints, 1051 managed, 0 unparseable, 0 stale running (checkpoint_audit.py). Nothing to resume. (18:10 CST worker-watchdog pass today agrees: 0 resumable; 79 parked needs_owner/paused/superseded/queued/awaiting-owner; 3 malformed needs_owner since Oct 20, already flagged.)</li>
+<li>STEP 4 canon-sync: MEMORY.md md5 04ad2479 CHANGED since 5885c782 — the change is a memory-system TRIM (65 older lines removed) + re-added status entries, NOT new canon. Genuinely new since 22:44Z Nov 29: PUSH 13 status + BANNON D7 consolidated state — both program status already held in the Bannon checkpoint + daily notes; no new design decision/canon needing a repo commit. Personal/legal entries (appeal, ATV/Chang) never go to repos. Baseline saved _canon-baseline-20261202T0018Z.md. Canon-sync: nothing new.</li>
+<li>STEP 5: Disk 84% (25G free) + QUOTA WALL OPEN this run — no pulls. Failure-alerts nothing new (last 2026-10-20). Proof servers: :8765 DOWN (000) + :8766 DOWN (000) — post-restart (boot 21:33Z Dec 1), D7g successor owns relaunch (NOT touched); M.Engine :8771 /health UP (200); live-view :6080 200 (DG watchdog; tunnel churn, zrok still down per 18:13 CST pass). at-inflate2 ALIVE (pid 15486, started 00:11Z). Bannon CI: NEW Keepalive failure run 46633445322 Dec 1 11:07:58Z (Render daemon ping — infra); drive-sync success Dec 1 02:10:34Z; Integrity still 46325979509 Nov 29 23:56:20Z zero-step failure — infra outage persists. No ffmpeg/blender/aria2c running — nothing sacred touched. VM uptime 2:45 at 00:18Z (boot 21:33Z Dec 1); load 4.98/3.99/2.50 RISING — not quiet; next restart nominally overdue.</li>
+<li>STEP 6/7/8: no new thread, no new pulls — Bannon D7g owns #631 + match-loop fix. Bannon v5 quiet-gate WATCH #1 removed itself Dec 1 18:06 CST (STOP past 02:45 CST cutoff) — D7g NOT spawned, patches A–D unapplied; WATCH #2 reportedly set ~18:25 CST (per MEMORY + side-chat assistant message). This run does NOT spawn D7g — the watch owns it, and the box is not quiet (load rising) + past the nominal restart point. WH #1861 lane pushing (push 13). Stand down.</li>
+<li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge; Bannon #596 HELD (APEX STEER question + video proof + missing tests); Bannon #625 owner-held; #628 BLOCKED-ci-outage (lane active); #631 BLOCKED-ci-outage + stacked on #628; DG #97 BLOCKED-ci-outage; Bannon #634 UNSTABLE (CI outage). Plus carried: WH #1861 needs owner <code>approved-deletion</code> label tap (asked 13:41 CST Nov 29, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead (264 files / 8 docs branches); disk 84% + quota wall flicker (what-to-clear / raise-quota question); token outage (account out of tokens Nov 30–Dec 1 — pipeline dark ~22h, now back).</li>
+<li>IDLE: last verified user msg 2026-11-29T18:42:55Z (~29.5h idle at run start; muse.db query timed out x3 — corroborated via chat reads, see top).</li>
+<li>SYNC PR: (this run's sync PR number + merge recorded in next run's addendum).</li>
+</ul>
 <h2 id="overnight-pipeline-2026-11-30t0144z-30-min-run">Overnight pipeline — 2026-11-30T01:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-11-30t0144z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>QUOTA WALL CLOSED 01:51-01:55Z (all disk writes EDQUOT; full overnight-sweep.py timed out exit 120 with 0 lines after ~20 min — API too slow for per-PR check-runs; route-switched to sweep-one-nochecks.sh per repo to stdout, 15/15 repos, ~2 min; wall REOPENED ~01:55Z, sweep file + this entry written to disk normally). Disk 84% (125G/150G, 25G free) — a quota cap, not disk-full.</li>
