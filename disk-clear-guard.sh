@@ -44,8 +44,14 @@
 #   [live-procs]  any process with its cwd inside the dir, or (when lsof
 #                 is available) any open file handle under the dir.
 #   [dependency]  a recent (< 7 days) CHECKPOINT*.md / PROGRESS.md under
-#                 ~/workspace lane workdirs references this dir by path or
-#                 basename — some live lane believes it needs this dir.
+#                 ~/workspace lane workdirs references this dir by full path
+#                 or by basename as a PATH COMPONENT — some live lane
+#                 believes it needs this dir. (Bare-basename substring
+#                 matching was removed 2026-11-24: it fired on ordinary
+#                 prose verbs such as "pullback" = download-from-release,
+#                 blocking verified-stored dirs forever. A basename now
+#                 counts only when flanked by '/' or line edges, i.e. when
+#                 it actually names a path component.)
 #   [git-dirty]   the dir is a git repo with uncommitted changes.
 #   [manifest]    no --stored-manifest supplied, or files in the dir are
 #                 not listed in it (unstored contents).
@@ -176,10 +182,21 @@ fi
 
 # --- [dependency] a recent lane CHECKPOINT references this dir ---
 _BASE="$(basename "$TARGET")"
+# Escape regex metacharacters in the basename for the path-component match.
+_BASE_ESC="$(printf '%s' "$_BASE" | sed -e 's/[][\/.^$*+?()|{}]/\\&/g')"
 _DEP_FILES="$(timeout 60 find "$WS"/_* -maxdepth 3 \( -name 'CHECKPOINT*.md' -o -name 'PROGRESS.md' \) -newermt "-${DEPENDENCY_DAYS} days" -type f 2>/dev/null)"
 _DEP_HITS=""
 if [ -n "$_DEP_FILES" ]; then
-  _DEP_HITS="$(echo "$_DEP_FILES" | grep -v "^$TARGET/" | grep -v "disk-cleanup-guard-fix" | xargs grep -l -F -e "$TARGET" -e "$_BASE" 2>/dev/null | head -5)"
+  # A reference counts if it is EITHER the full target path (fixed string)
+  # OR the basename as a PATH COMPONENT: preceded by '/' and followed by
+  # '/' or end-of-line. Bare-basename substring matching used to fire on
+  # ordinary prose ("pullback" as the download-from-release verb,
+  # "merged-main" in other lanes' notes) — false positives that could never
+  # clear. Full-path references still block exactly as before.
+  _DEP_LIST="$(echo "$_DEP_FILES" | grep -v "^$TARGET/" | grep -v "disk-cleanup-guard-fix")"
+  _DEP_FULL="$(echo "$_DEP_LIST" | xargs -r grep -l -F -e "$TARGET" 2>/dev/null)"
+  _DEP_COMP="$(echo "$_DEP_LIST" | xargs -r grep -l -E -e "(^|/)${_BASE_ESC}(/|$)" 2>/dev/null)"
+  _DEP_HITS="$(printf '%s\n%s\n' "$_DEP_FULL" "$_DEP_COMP" | grep -v '^$' | sort -u | head -5)"
 fi
 if [ -n "$_DEP_HITS" ]; then
   block "dependency" "referenced by recent lane checkpoint(s): $(echo "$_DEP_HITS" | tr '\n' ' ')"
