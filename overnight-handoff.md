@@ -1,3 +1,16 @@
+## Overnight pipeline — 2026-12-02T03:14Z (30-min run)
+- QUEUE SYNC: AO #1328 verified LANDED-VERIFIED this run by CONTENT (merge 7d84469 == tip, merged 02:49:28Z; main blobs c931bde4/6962d758 == local git hash-object, sizes 6102678/4767098). This run's own sync PR (number + merge recorded in next run's addendum).
+- QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 head moves, 0 tip moves since 02:44Z except the known AO tip move (the #1328 merge itself). Queue 89 open / 43 blocked, unchanged. Full 15-repo sweep: 15/15 via sweep-one-nochecks.sh (_sweep-20261202T0314Z.jsonl, exit 0, ~52s); histogram clean 6 / blocked 12 / dirty 29 / unstable 42 — IDENTICAL to 02:44Z.
+- STEP 1: No merges — all 5 CLEAN non-draft PRs held (WH #1835 owner-held; CJ #429 owner's call; PPWA #290/#293 owner's call; PA3D #7 do-not-merge) + PA2D #9 draft CLEAN held. Bannon heads unchanged (#634 ed0d78d, #631 be2d367, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 DIRTY). WH #1861 head 5d0ec8e unchanged (push 13, gate red BLOCKED, untouched).
+- STEP 2: verify-done 9/9 HOLD + 1 LANDED, 0 false claims (AO #1328, WH #1869, Bannon #638, CJ #458/#465, DG #97, PA3D tip, Bannon #631/#634, WH #1861).
+- STEP 3: 1246 checkpoints, 0 running, 0 stale-watchdog. Nothing to resume.
+- STEP 4: MEMORY.md md5 56fee7c4 -> 95eba20f (memory-system rewrite ~02:45Z; no new game canon) — canon-sync nothing new.
+- STEP 5: Disk 80% (30G free). Failure-alerts nothing new. at-inflate2 pid 5425 alive, watchdog-owned, untouched. Proof servers :8765/:8766 UP (root 200), :8771/health 200 UP, :6080 root 200 UP. Bannon CI: drive-sync success 02:37:33Z; Keepalive failing since Dec 1 11:07:58Z. v5 watch #3 gate-failed 02:58Z (uptime 1:37, restart ~03:20Z) — watch owns v5r3; this run does not spawn. No media processes running — nothing sacred touched.
+- STEP 6/7/8: no new thread, no new pulls.
+- BLOCKED >72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge; Bannon #596 HELD; Bannon #625 owner-held; #628/#631 BLOCKED-ci-outage; DG #97 BLOCKED-ci-outage; Bannon #634 UNSTABLE.
+- IDLE: last user msg 2026-11-29T18:42:55Z (~32h idle at run start).
+- SYNC PR: this run's sync PR (number + merge recorded in next run's addendum).
+
 ## Overnight pipeline — 2026-12-02T02:44Z (30-min run)
 - QUEUE SYNC: AO #1327 verified LANDED-VERIFIED this run by CONTENT (merge bca6cfc == tip, merged 02:21:43Z; main blobs 9dc39524/85527cae == local git hash-object, sizes 6097828/4764383). This run's own sync PR (number + merge recorded in next run's addendum).
 - QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 head moves, 0 tip moves since 02:14Z except the known AO tip move (the #1327 merge itself). Queue 89 open / 43 blocked, unchanged. Full 15-repo sweep: 15/15 via sweep-one-nochecks.sh (_sweep-20261202T0244Z.jsonl, exit 0, ~48s); histogram clean 6 / blocked 12 / dirty 29 / unstable 42 — IDENTICAL to 02:14Z.
