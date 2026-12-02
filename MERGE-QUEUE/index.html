@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-12-02t1014z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-12-02t1044z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1372,6 +1372,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-02t1044z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-02T10:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-12-02t1014z-30-min-run" class="md-nav__link">
@@ -16877,6 +16888,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-02t1044z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-02T10:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-12-02t1014z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -24500,6 +24522,20 @@
 
 
 
+<h2 id="overnight-pipeline-2026-12-02t1044z-30-min-run">Overnight pipeline — 2026-12-02T10:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-12-02t1044z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>IDLE CHECK DEGRADED (carried): muse.db idle query TIMED OUT x2 this run (statement timeout on runtime.messages — the scan never returns). Idle corroborated: last verified user msg 2026-11-29T18:42:55Z; prior runs corroborate no user turns since Nov 29; idle ~64h (3841 min) at run start. Standing defect — Step 0's prescribed check is currently blind; retry the query each run, fall back to corroboration.</li>
+<li>QUEUE SYNC: AO #1343 verified LANDED-VERIFIED this run by CONTENT (merge a69adc0f == tip, merged 10:18:20Z, parents e584e011+ca535ef7; main blobs 2a104401/d656ca55 == local git-hash, sizes 6176506/4830262; diff +26/-0, 0 deletions, touched only MERGE-QUEUE.md + overnight-handoff.md). No open sync PR existed at run start. This run's own sync PR (number + merge recorded in next run's addendum).</li>
+<li>QUEUE DELTA: 0 merged BY this run. 0 new PRs, 0 closures, 0 head moves since 10:14Z. Tip moves: CJ 4be3cd5-&gt;fafa0ac (memory-backup-sync #467 merged 10:23:06Z by its own lane — MEMORY a7ecb3fc, not a queue item) + the known AO tip move (the #1343 merge itself). Live recount 89 = WH 34 + Bannon 6 + CJ 1 + PPWA 28 + DG 4 + PA3D 2 + PA2D 1 + GRE 2 + wrestling 1 + WG-storage 3 + WG-voice-pipe 3 + BPP 4 + CD2 0 + AO 0 + CD 0; sweep 15/15 via sweep-one-nochecks.sh (_sweep-20261202T1044Z.jsonl, exit 0, ~52s). Histogram clean 6 / blocked 12 / dirty 29 / unstable 42 — IDENTICAL to 10:14Z (CJ #429 read UNKNOWN mid-sweep during merge-state recompute after the CJ tip move; direct re-probe shows CLEAN, cast SUCCESS — still owner-held, NOT merged). Queue 89 open / 43 blocked.</li>
+<li>STEP 1: No merges — all 5 CLEAN non-draft PRs held (WH #1835 owner-held; CJ #429 owner's call; PPWA #290/#293 owner's call; PA3D #7 do-not-merge) + PA2D #9 draft CLEAN held. Bannon heads unchanged (#634 ed0d78d, #631 be2d367, #628 49c4571, #625 3a17cc0, #596 541dc27 HELD, #382 0949107 DIRTY draft). WH #1861 head 5d0ec8e unchanged (draft, gate BLOCKED, NOT touched).</li>
+<li>STEP 2 verify-done (9/9 HOLD + 1 LANDED this run, 0 false claims): AO #1343 (above); WH #1869 merge fa43abe ancestor of tip dc28ffa (ahead_by=2); Bannon #638 merge 393cd9e ancestor of tip 63a5812 (ahead_by=2); CJ #458 merge b166a57 ancestor of tip fafa0ac (ahead_by=18); CJ #465 merge 539e614 ancestor of tip fafa0ac (ahead_by=4); DG #97 head a103d13 unchanged, still open; PA3D tip 63a02ce unchanged; Bannon #631 be2d367 + #634 ed0d78d unchanged, still open; WH #1861 head 5d0ec8e unchanged (not a claim failure).</li>
+<li>STEP 3: 1247 checkpoints, 0 unparseable, 0 running, 0 stale. Nothing to resume. (checkpoint_audit.py lives at ~/workspace/agent-ops/checkpoint_audit.py — tools/ archived 2026-10-31.)</li>
+<li>STEP 4 canon-sync: MEMORY.md md5 a7ecb3fc UNCHANGED since 08:14Z snapshot (_canon-snapshot-20261202T0814Z.md) — nothing new. Daily notes since 10:14Z hold only run/watch entries, no new game canon.</li>
+<li>STEP 5 friction: failure-alerts.log nothing new (last 2026-10-20). Disk 79% (118G/150G, 32G free) — below 85% bar. Quota wall OPEN this run (lock + log + sweep writes all succeeded). No ffmpeg/blender/aria2c media processes running — nothing sacred touched. at-inflate2 pid 2941 ALIVE. Proof servers: :8765/:8766 UP 200 with correct sizes/markers (9,423,770 B 0x / 9,459,073 B 1x, tmux method holding since 10:01Z — do NOT kill the tmux sessions); :8771 404 (supervisor, own watchdog), :6080 200. Bannon CI: no new runs — Keepalive failed 09:01:39Z (latest), drive-sync success 02:37:33Z — infra outage persists. merge-law-ci-watch 04:42 CST: 57 PRs remain, none CLEAN (52 UNSTABLE, 4 DIRTY, 1 BLOCKED); money-machine-hq #31 removed (merged Oct 30). VM restart #44 ~09:25Z (uptime 1h21m at 10:46Z); next restart ~11:20Z nominal. D7 CHECKPOINT.md 10:02Z — D7 still awaits Real's call (bisect/timeout/retry), no v5r5; this run spawned no probe.</li>
+<li>STEP 6/7/8: no new thread, no new pulls — Bannon fold lane owns its remaining UNSTABLE PRs; WH #1861 lane owns; D7i awaiting Real's call; stand down.</li>
+<li>BLOCKED &gt;72h (carried, unchanged): WH #1835/#1820 owner-held; CJ #429 owner-held; PPWA #290/#293 owner-held; PA3D #7/#8 do-not-merge; DG #9 review-don't-merge; GRE #99 owner decision; WH #377 evidence; Bannon #382 draft; CJ #156/#157/#167 do-not-merge; Bannon #596 HELD (APEX STEER question + video proof + missing tests); Bannon #625 owner-held; #628 BLOCKED-ci-outage (lane active); #631 BLOCKED-ci-outage + stacked on #628; DG #97 BLOCKED-ci-outage; Bannon #634 UNSTABLE (CI outage). Plus carried: WH #1861 needs owner <code>approved-deletion</code> label tap (asked 13:41 CST Nov 29, unanswered); TeraBox fg-01.bin pull restart route (his call); live-view fix choice (widget-3177c375); staging go-ahead (264 files / 8 docs branches); disk 79% + quota wall flicker (what-to-clear / raise-quota question); token outage (account out of tokens Nov 30–Dec 1 — pipeline dark ~22h, now back); zrok stable share DOWN since Nov 15 (needs interactive <code>zrok2 enable</code>, owner-side).</li>
+<li>IDLE: last user msg 2026-11-29T18:42:55Z (~64h idle at run start).</li>
+</ul>
 <h2 id="overnight-pipeline-2026-12-02t1014z-30-min-run">Overnight pipeline — 2026-12-02T10:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-12-02t1014z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>IDLE CHECK DEGRADED (carried): muse.db idle query TIMED OUT x2 this run (statement timeout on runtime.messages — the scan never returns). Idle corroborated: last verified user msg 2026-11-29T18:42:55Z; prior runs corroborate no user turns since Nov 29; idle ~63.5h (3811 min) at run start. Standing defect — Step 0's prescribed check is currently blind; retry the query each run, fall back to corroboration.</li>
