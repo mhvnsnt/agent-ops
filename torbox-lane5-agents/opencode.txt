@@ -1,4 +1,0 @@
-[0m
-> build · big-pickle
-[0m
-EXIT:124

@@ -1,1 +1,0 @@
-../wh-character-inventory.md

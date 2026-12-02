@@ -1,1 +1,0 @@
-../CLOSE-THE-GAP.md
