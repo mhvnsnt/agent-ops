@@ -1,3 +1,36 @@
+## Overnight pipeline — 2026-12-09T03:14Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x1 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-02:45Z; no user turns. Lock created, no prior lock. Waited under lock for GitHub rate-limit reset 03:25:38Z (remaining 4949 at 03:25:54Z) instead of deferring the sync another cycle.
+- QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1366 verified LANDED this run by content (merge d47e4fd0 == agent-ops tip, parents f1ad3d5a+229205f2; main blobs b80d4a19/79ee4680, sizes 6304559/4958315 == prior verified). Sweep 15/15 via GraphQL (_sweep-20261209T0314Z.jsonl): 97 open, 0 new, 0 closed, 0 head moves, 0 state changes, 0 tip moves except AO (#1366). Histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4 identical.
+- STEP 1: 0 merges of other PRs. Only CLEAN PRs owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched. This header syncs the unsynced 02:16Z+02:44Z headers (+3195B/file local over main).
+- STEP 2 verify-done (6 sampled via sweep heads): AO #1366 LANDED-VERIFIED (above); WH #1861, Bannon #628/#631/#634, DG #97 heads unchanged OPEN. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 watchdog-running stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 76%. No ffmpeg/blender/aria2c/wget/curl processes.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; queue unchanged, nothing mergeable without owner word.
+
+## Overnight pipeline — 2026-12-09T02:44Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-02:16Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=0 queue_open=97 queue_blocked=50 (counts carried from 01:49Z run, NOT re-verified this run). GitHub API core rate limit remaining=0/5000, reset 2026-12-09T03:25:38Z — hard stop on GitHub this run: no sweep, no merges, no queue sync PR. Local blobs pre-header cc06f05e (6306249B) / a8223716 (4960005B) include the unsynced 02:16Z header; sync pending next run after reset.
+- STEP 1: 0 merges (GitHub rate-limited). Prior state: only CLEAN PRs owner-held WH #1835, CJ #429, PPWA #290, PA3D #7; WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.
+- STEP 2 verify-done: could not sample via GitHub (rate limit); 0 claims verified, 0 false claims found locally.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 watchdog-running stale. Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 76%.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- NEXT RUN: retry GitHub sweep + sync queued headers once rate limit resets (03:25:38Z).
+
+## Overnight pipeline — 2026-12-09T02:16Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z/00:51Z/01:20Z/01:49Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=0 queue_open=97 queue_blocked=50 (counts carried from 01:49Z run, NOT re-verified this run). GitHub API rate limit exceeded (403, user ID 197314870) at 02:15:31Z on first gh api call — hard stop on GitHub this run: no sweep, no merges, no queue sync PR. Local MERGE-QUEUE.md blob b80d4a19 (6304559B) / overnight-handoff.md blob 79ee4680 (4958315B) match the blobs verified on agent-ops main by the 01:49Z run (AO #1366, d47e4fd0) before this header was prepended; this run did not independently verify main.
+- STEP 1: 0 merges (GitHub blocked by rate limit). Prior state: only CLEAN PRs owner-held WH #1835, CJ #429, PPWA #290, PA3D #7; WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.
+- STEP 2 verify-done: could not sample via GitHub (rate limit); 0 claims verified, 0 false claims found locally.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 watchdog-running stale. Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 76%.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- NEXT RUN: retry GitHub sweep + sync this header (queue changed locally, not yet on main) once rate limit resets.
+
 ## Overnight pipeline — 2026-12-09T01:44Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x3 (standing defect). Corroborated idle since 2026-12-02 per prior runs 00:22Z/00:51Z/01:20Z; no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1365 verified LANDED this run by content (merge f1ad3d5a == agent-ops tip, merged 01:20:43Z, +22/-0; main blobs f84b1a9d/5b54338b == local, sizes 6302784/4956540). Sweep 15/15 (_sweep-20261209T0144Z.jsonl): 97 open, 0 new PRs, 0 closures, 0 head moves, 0 tip moves except AO (the #1365 merge). Histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4 — identical to prior run.
