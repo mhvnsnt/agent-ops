@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-09T01:44Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x3 (standing defect). Corroborated idle since 2026-12-02 per prior runs 00:22Z/00:51Z/01:20Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1365 verified LANDED this run by content (merge f1ad3d5a == agent-ops tip, merged 01:20:43Z, +22/-0; main blobs f84b1a9d/5b54338b == local, sizes 6302784/4956540). Sweep 15/15 (_sweep-20261209T0144Z.jsonl): 97 open, 0 new PRs, 0 closures, 0 head moves, 0 tip moves except AO (the #1365 merge). Histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4 — identical to prior run.
+- STEP 1: 0 merges by this run. Only CLEAN PRs are owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-#1898 do-not-merge per body, not gate-fixed. Excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched (WH #377 still open UNSTABLE as evidence).
+- STEP 2 verify-done (6 sampled): AO #1365 LANDED-VERIFIED (above); WH #1861 head 5d0ec8e unchanged draft OPEN; Bannon #628 49c4571/#631 be2d367/#634 ed0d78d heads unchanged OPEN; DG #97 a103d13 unchanged OPEN. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 watchdog-running stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 76% (113G/150G).
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold calls on the 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close call.
+- STEP 6/7/8: no new thread/pulls; queue unchanged, nothing mergeable without owner word.
+
 ## Overnight pipeline — 2026-12-09T01:14Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 00:22Z/00:51Z; no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1364 verified LANDED this run by content (merge cf74da9 == agent-ops tip, merged 00:50:50Z, +22/-0; main blobs 22ca6f0f/ee562dd4 == local, sizes 6301040/4954796). Sweep 15/15 (_sweep-20261209T0114Z.jsonl): 97 open, 0 new PRs, 0 closures, 0 head moves, 0 tip moves except AO (the #1364 merge). Histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4 — identical to prior run.
