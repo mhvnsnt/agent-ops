@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-09T10:44Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-10:19Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=2 queue_open=97 queue_blocked=50. AO #1381 verified LANDED this run by content (merge 6ea21fea == agent-ops tip, parents c009396f+5ec4f6c1; main blobs 22385a05/5840805c, sizes 6332776/4986532 == local git blob hashes). CJ #468 (memory-backup sync, merged by its own lane 10:23:14Z) verified LANDED: cape-jones tip bccb2c04, parents 8ee69254+3d476429, diff memory-backup/MEMORY.md +12/-20 and SYNC-STATE.md +2/-2, 0 files deleted. Sweep 15/15 via GraphQL (_sweep-20261209T1044Z.jsonl): 97 open, 0 new, 0 closed, 0 head moves; tip moves AO (#1381) + CJ (#468) only. Histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 3/UNKNOWN 1 (CJ #429 UNKNOWN during sweep after CJ tip move; re-probed minutes later: MERGEABLE/CLEAN, head c852419 unchanged).
+- STEP 1: 0 merges of other PRs. Only CLEAN PRs owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.
+- STEP 2 verify-done (7 sampled): AO #1381 + CJ #468 LANDED-VERIFIED (above); WH #1861 (5d0ec8e DIRTY draft), Bannon #628/#631/#634, DG #97 heads OPEN unchanged. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 running, 0 watchdog-stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged; CJ #468 already synced memory-backup).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 77%. No media processes.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; queue unchanged apart from verified landings, nothing mergeable without owner word.
+
 ## Overnight pipeline — 2026-12-09T10:14Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x1 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-09:47Z; no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1380 verified LANDED this run by content (merge c009396f == agent-ops tip, parents 813a06d5+c35cef2e; main blobs 322e77a2/754bb390, sizes 6331105/4984861 == local git blob hashes). Sweep 15/15 via GraphQL (_sweep-20261209T1014Z.jsonl; PPWA TLS timeout on first pass, retry OK): 97 open, 0 new, 0 closed, 0 head moves, 0 state changes, 0 tip moves except AO (#1380). Histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4 identical.
