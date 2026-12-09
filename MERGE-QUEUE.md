@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-09T05:14Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x1 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-04:49Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1370 verified LANDED this run by content via GraphQL (merge aca16a63 == agent-ops tip, parents 2197626c+b5e7df46; main blobs 3233bab1/3f174a03, sizes 6314565/4968321 == local). Sweep 15/15 via GraphQL (_sweep-20261209T0514Z.jsonl): 97 open, 0 new, 0 closed, 0 head moves, 0 state changes, 0 tip moves except AO (#1370). Histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4 identical. Core REST rate limit remaining=0, reset 05:25:52Z — sync waits for reset under lock.
+- STEP 1: 0 merges of other PRs. Only CLEAN PRs owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.
+- STEP 2 verify-done (6 sampled via sweep heads): AO #1370 LANDED-VERIFIED (above); WH #1861, Bannon #628/#631/#634, DG #97 heads unchanged OPEN. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 watchdog-running stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 76%.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; queue unchanged, nothing mergeable without owner word.
+
 ## Overnight pipeline — 2026-12-09T04:44Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-04:27Z; no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1369 verified LANDED this run by content (merge 2197626c == agent-ops tip, parents d101e1fe+a77db005; main blobs bc6095e8/81815cd5, sizes 6312952/4966708 == local). Sweep 15/15 via GraphQL (_sweep-20261209T0444Z.jsonl): 97 open, 0 new, 0 closed, 0 head moves, 0 state changes, 0 tip moves except AO (#1369). Histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4 identical.
