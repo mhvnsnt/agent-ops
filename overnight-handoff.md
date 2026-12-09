@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-09T21:44Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x1 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-21:28Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=2 queue_open=97 queue_blocked=50. AO #1403 verified LANDED this run by content (merge 4efc15af == agent-ops tip, parents c99182ed+b03e13fc; main blobs 48818512/cedc8225, sizes 6372418/5026174 == local git blob hashes; PR +22/-0, 2 files). WH #1899 MERGED by this run and LANDED-VERIFIED (below). Sweep 15/15 via GraphQL (_sweep-20261209T2144Z.jsonl): 98 open pre-merge, 0 new, 0 closed, 0 head moves, 1 state change (WH #1899 UNSTABLE->CLEAN); histogram pre-merge BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 5; 97 open post-merge.
+- STEP 1: WH #1899 MERGED (merge commit bf89235c, parents f4e6c011+bd27366f; 14/14 checks pass incl. speed-quality, instruction-gate, deletion-guard, clobber-guard; +125/-0, 2 added docs, 0 deletions). Payload verified on WH main by contents API: docs/handoffs/WH-STATE-2026-12-04.md blob 9133d2ed 9464B, docs/proof/2026-12-04/pantera-step4-notes/NOTES.md blob ec6b3c5f 2441B — both == PR file blobs. 0 other merges. Remaining CLEAN PRs owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.
+- STEP 2 verify-done (6 sampled): AO #1403 + WH #1899 LANDED-VERIFIED (above); WH #1861 (5d0ec8e DIRTY draft), Bannon #628 (49c4571)/#631 (be2d367)/#634 (ed0d78d), DG #97 (a103d13) heads OPEN unchanged vs prior sweep. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 running, 0 watchdog-stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 77%. No media processes.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; WH #1899 landed, queue back to 97 open.
+
 ## Overnight pipeline — 2026-12-09T21:14Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-20:48Z; no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=98 queue_blocked=50. AO #1402 verified LANDED this run by content (merge c99182ed == agent-ops tip, parents d221556d+a5874161; main blobs 663b99b9/06b67c0b, sizes 6370353/5024109 == local git blob hashes; PR +22/-0, 2 files). Sweep 15/15 via GraphQL (_sweep-20261209T2114Z.jsonl): 98 open (+1), 1 new (WH #1899), 0 closed, 0 head moves; histogram BLOCKED 18/UNSTABLE 42/DIRTY 34/CLEAN 4.
