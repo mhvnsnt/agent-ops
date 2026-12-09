@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-12-09t2044z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-12-09t2114z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1399,6 +1399,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-09t2114z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-09T21:14Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-12-09t2044z-30-min-run" class="md-nav__link">
@@ -17608,6 +17619,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-09t2114z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-09T21:14Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-12-09t2044z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -25935,6 +25957,18 @@
 
 
 
+<h2 id="overnight-pipeline-2026-12-09t2114z-30-min-run">Overnight pipeline — 2026-12-09T21:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-12-09t2114z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-20:48Z; no user turns. Lock created, no prior lock.</li>
+<li>QUEUE DELTA: landed_verified=1 queue_open=98 queue_blocked=50. AO #1402 verified LANDED this run by content (merge c99182ed == agent-ops tip, parents d221556d+a5874161; main blobs 663b99b9/06b67c0b, sizes 6370353/5024109 == local git blob hashes; PR +22/-0, 2 files). Sweep 15/15 via GraphQL (_sweep-20261209T2114Z.jsonl): 98 open (+1), 1 new (WH #1899), 0 closed, 0 head moves; histogram BLOCKED 18/UNSTABLE 42/DIRTY 34/CLEAN 4.</li>
+<li>STEP 1: NEW WH #1899 OPEN-PR (docs/wh-state-20261204 bd27366, +125/-0, 2 added docs, gate-format body, instruction-gate/deletion-guard/clobber-guard pass; 13/14 checks pass at 21:25Z, speed-quality pending — checkout step in_progress since 21:14:40Z; UNSTABLE, NOT merged non-green; next run merge if green + verify payload on main). 0 other merges. Only CLEAN PRs owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.</li>
+<li>STEP 2 verify-done (6 sampled): AO #1402 LANDED-VERIFIED (above); WH #1861 (5d0ec8e DIRTY draft), Bannon #628 (49c4571)/#631 (be2d367)/#634 (ed0d78d), DG #97 (a103d13) heads OPEN unchanged vs prior sweep. 0 false claims.</li>
+<li>STEP 3: 1247 checkpoints, 0 unparseable, 0 running, 0 watchdog-stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.</li>
+<li>STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).</li>
+<li>STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 77%. No media processes (du disk-census by another lane matched path names only, untouched).</li>
+<li>BLOCKED &gt;72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.</li>
+<li>STEP 6/7/8: no new thread/pulls; WH #1899 queued pending its last check.</li>
+</ul>
 <h2 id="overnight-pipeline-2026-12-09t2044z-30-min-run">Overnight pipeline — 2026-12-09T20:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-12-09t2044z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-20:19Z; no user turns. Lock created, no prior lock.</li>
