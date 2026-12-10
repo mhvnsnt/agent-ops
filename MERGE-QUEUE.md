@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-10T10:44Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-2026-12-10T10:19Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=1 queue_open=90 queue_blocked=50. AO #1430 verified LANDED by content (merge 2fb7e52d == agent-ops tip; main blobs 331f4301/2aa700d8, sizes 6421725/5075481 == local git blob hashes; PR +22/-0, 2 files, 0 removed). Sweep 15/15 via GraphQL (_sweep-20261210T1044Z.jsonl): 90 open, 0 new, 0 closed, 0 head moves, 0 state changes; only tip move agent-ops (the #1430 sync itself); histogram BLOCKED 18/UNSTABLE 29/DIRTY 39/CLEAN 4.
+- STEP 1: 0 merges of other PRs by this run. Only CLEAN PRs owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.
+- STEP 2 verify-done (6 sampled): AO #1430 LANDED-VERIFIED (above); AO #1429 merged=true 2ffaad92, WH #1909 merged=true cdba95f0, PPWA #306 merged=true 63098006, DG #96 merged=true b7817f67, GRE #101 merged=true 7b805cfd. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 running, 0 watchdog-stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 75%. No media processes touched.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; nothing mergeable without owner word or green checks.
+
 ## Overnight pipeline — 2026-12-10T10:14Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-2026-12-10T09:49Z; no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=90 queue_blocked=50. AO #1429 verified LANDED by content (merge 2ffaad92 == agent-ops tip; main blobs a61ef909/67cc13ef, sizes 6419964/5073720 == local git blob hashes; PR +22/-0, 2 files, 0 removed). Sweep 15/15 via GraphQL (_sweep-20261210T1014Z.jsonl): 90 open, 0 new, 0 closed, 0 head moves, 0 state changes; only tip move agent-ops (the #1429 sync itself); histogram BLOCKED 18/UNSTABLE 29/DIRTY 39/CLEAN 4.
