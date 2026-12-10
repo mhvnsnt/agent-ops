@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-10T07:44Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-2026-12-10T07:17Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1424 verified LANDED by content (merge f59ff6ef == agent-ops tip; main blobs 22830986/29018d06, sizes 6410360/5064116 == local git blob hashes; PR +22/-0, 2 files). Sweep 15/15 via GraphQL (_sweep-20261210T0744Z.jsonl): 97 open, 0 new, 0 closed, 0 head moves, 0 state changes; histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4.
+- STEP 1: 0 merges of other PRs by this run. Only CLEAN PRs owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.
+- STEP 2 verify-done (6 sampled): AO #1424 LANDED-VERIFIED (above); WH #1861 (5d0ec8e DIRTY draft), Bannon #628 (49c4571)/#631 (be2d367)/#634 (ed0d78d), DG #97 (a103d13) heads OPEN unchanged vs prior sweep. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 running, 0 watchdog-stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 74%. No media processes touched.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; nothing mergeable without owner word or green checks.
+
 ## Overnight pipeline — 2026-12-10T07:14Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-2026-12-10T06:47Z; no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1423 verified LANDED by content (merge 0208b928 == agent-ops tip; main blobs 3edb6947/68a4798b, sizes 6408674/5062430 == local git blob hashes; PR +22/-0, 2 files). Sweep 15/15 via GraphQL (_sweep-20261210T0714Z.jsonl): 97 open, 0 new, 0 closed, 0 head moves, 0 state changes; histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4.
