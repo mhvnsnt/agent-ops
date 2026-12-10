@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-10T03:14Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-2026-12-10T02:49Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1414 verified LANDED this run by content (merge e0a63ab0 == agent-ops tip; main blobs 9baf86cf/eaaa135c, sizes 6394239/5047995 == local git blob hashes; PR +22/-0, 2 files). Sweep 15/15 via GraphQL (_sweep-20261210T0314Z.jsonl): 97 open, 0 new, 0 closed, 0 head moves, 0 state changes; histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4 identical.
+- STEP 1: 0 merges of other PRs. Only CLEAN PRs owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.
+- STEP 2 verify-done (6 sampled): AO #1414 LANDED-VERIFIED (above); WH #1861 (5d0ec8e DIRTY draft), Bannon #628 (49c4571)/#631 (be2d367)/#634 (ed0d78d), DG #97 (a103d13) heads OPEN unchanged vs prior sweep. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 running, 0 watchdog-stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 76%. No media processes.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; queue unchanged apart from verified landing, nothing mergeable without owner word.
+
 ## Overnight pipeline — 2026-12-10T02:44Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-2026-12-10T02:19Z; no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=3 queue_open=97 queue_blocked=50. AO #1413 verified LANDED by content (merge 53ba7618 == agent-ops tip; main blobs 0245578e/ba0bf0f6, sizes 6392071/5045827 == local git blob hashes; PR +22/-0, 2 files). WH #1904 verified LANDED (merge 062893d8 other lane 02:18Z, 1-file payload identical base..head vs base..main, blob b2d74894, +4/-4). WH #1905 verified LANDED (merge 97cf47d3 == WH tip, merged other lane 02:42Z; 2-file payload identical base..head vs base..main, blobs 2d14964b/4b167f04, +98/-18, 0 removed; checks 18 success / 3 failure, all 3 failures instruction-gate — merged by other lane despite gate failures, recorded not hidden). Sweep 15/15 via GraphQL (_sweep-20261210T0244Z.jsonl): 97 open, 0 new, 1 closed since prior sweep (WH #1904; WH #1905 opened+merged between sweeps), 0 head moves, 0 state changes; histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4.
