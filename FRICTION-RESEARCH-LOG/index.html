@@ -1193,6 +1193,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#2026-12-09-2205-cst-github-api-rate-budget-duplicate-clones-pin-disk-76-archiveorg-range-inflate-restarts-continuous-friction-research" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-09 ~22:05 CST — GitHub API rate budget · duplicate clones pin disk 76% · archive.org range-inflate restarts (continuous-friction-research)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -9744,6 +9755,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#2026-12-09-2205-cst-github-api-rate-budget-duplicate-clones-pin-disk-76-archiveorg-range-inflate-restarts-continuous-friction-research" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-09 ~22:05 CST — GitHub API rate budget · duplicate clones pin disk 76% · archive.org range-inflate restarts (continuous-friction-research)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -10252,6 +10274,11 @@ freed 0 by design (nothing verified 100%, nothing moved/deleted).</p>
 <strong>Blocked / not done here:</strong> object-level diagnostics (<code>git count-objects</code>, <code>verify-pack</code>, <code>rev-list | cat-file</code>, <code>fsck --unreachable</code>) were STOPPED after the repo's content failed an execution-risk check — unreachable fraction UNKNOWN; hooks are samples-only (lowers risk, go-ahead still owed). No gc/repack/prune/filter-repo run, no <code>.git</code> writes, no deletes, no lane touched, no clone into /tmp.
 <strong>Key finding:</strong> in-place gc needs ~14 GiB transient headroom vs ~1 GiB effective quota headroom — it will most likely die with EDQUOT; free ~15 GiB first, repack off-disk, or use the shallow re-clone route (deterministic ~15.5 GiB). Plain <code>git gc</code> expected win only ~0.5–2 GiB + unreachable fraction; filter-repo potential ~10–14 GiB but force-push + every clone/worktree re-clones (owner decision). BFG skip (GPL-3.0, quiet maintenance); LFS migrate skip (not in use). Partial clone + worktree-only lanes pulled in as conventions.
 <strong>Full doc:</strong> <code>~/workspace/agent-ops/research-friction-20261127/03-dreamgirl-git-17g.md</code> (problem, measurements, options table with sources/licenses, recommended owner-approved procedure with gates).</p>
+<h2 id="2026-12-09-2205-cst-github-api-rate-budget-duplicate-clones-pin-disk-76-archiveorg-range-inflate-restarts-continuous-friction-research">2026-12-09 ~22:05 CST — GitHub API rate budget · duplicate clones pin disk 76% · archive.org range-inflate restarts (continuous-friction-research)<a class="headerlink" href="#2026-12-09-2205-cst-github-api-rate-budget-duplicate-clones-pin-disk-76-archiveorg-range-inflate-restarts-continuous-friction-research" title="Permanent link">&para;</a></h2>
+<p>Docs+tools: <code>research-friction-20261209/</code> (01–03 + <code>gh-pr-sweep.sh</code>, <code>dup-clone-audit.py</code>, <code>range-resume-inflate.py</code>, all tested live/scratch this pass). No live lane touched, nothing deleted.
+- A: core 5,000/hr is ONE shared budget; GraphQL separate 5,000 pts/hr, shallow query=1pt; authenticated 304s free; secondary limits unobservable. Wired <code>gh-pr-sweep.sh</code> (budget gate + 1 batched GraphQL/repo; live test 1pt). 58-PR poll ≥58 core req → 1pt/repo. Queued: merge-law/overnight crons adopt; GitHub App token bucket = owner-decision recommendation. Skip: gh-cached/ghx etc (unverified/obscure).
+- B: worktree kills duplicate objects not checkouts; <code>--shared</code>/alternates BANNED (donor delete corrupts borrower, defeats ONE-STORE); jdupes checkout dedupe skip (write-through). Wired read-only <code>dup-clone-audit.py</code> (scratch-verified, triple-count bug found+fixed). Queued: bounded workspace run + lane rule adoption (Nov-27 convention still unadopted).
+- C: mid-deflate resume impossible except block-boundary+32KiB window (zran); disconnect ≠ state loss. Wired <code>range-resume-inflate.py</code> Tier0/1 (self-test: 2 mid-body drops, byte-identical, no restart; read(amt) truncation bug found+fixed). Queued: gigaleak lane adopts Tier0 or aria2 download-first; gztool (zlib) if random access needed.</p>
 
 
 
