@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-10T01:44Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-2026-12-10T01:21Z; no user turns. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=1 queue_open=98 queue_blocked=50. AO #1411 verified LANDED this run by content (merge e34a1afd == agent-ops tip, parents 0305e37a+a706436a; main blobs e29a11b1/4b109b53, sizes 6388149/5041905 == local git blob hashes; PR +22/-0, 2 files). Sweep 15/15 via GraphQL (_sweep-20261210T0144Z.jsonl): 98 open, +1 new (WH #1903 OPEN-PR/UNSTABLE, Pantera grapples step 4, +13856/-1362, 223 files 210 added/13 modified/0 removed, 14/17 checks pass, speed-quality+budgets+parity pending at 01:48Z, NOT merged non-green), 0 closed, 0 head moves, 0 state changes; histogram BLOCKED 18/UNSTABLE 42/DIRTY 34/CLEAN 4.
+- STEP 1: 0 merges of other PRs. Only CLEAN PRs owner-held: WH #1835, CJ #429, PPWA #290, PA3D #7. WH #1894-1898 do-not-merge; excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched.
+- STEP 2 verify-done (6 sampled): AO #1411 LANDED-VERIFIED (above); WH #1861 (5d0ec8e DIRTY draft), Bannon #628 (49c4571)/#631 (be2d367)/#634 (ed0d78d), DG #97 (a103d13) heads OPEN unchanged vs prior sweep. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 running, 0 watchdog-stale. checkpoint_audit.py absent (tools/ archived). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 77%. No media processes.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, CJ #429, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634, DG #97. Owner decisions unchanged: merge-or-hold on 4 CLEAN held PRs; D7/v5r5 call; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; WH #1903 queued OPEN-PR pending green checks, nothing else mergeable without owner word.
+
 ## Overnight pipeline — 2026-12-10T01:14Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-2026-12-10T00:48Z; no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=97 queue_blocked=50. AO #1410 verified LANDED this run by content (merge 0305e37a == agent-ops tip, parents 1cba59d0+bc2cc279; main blobs 0c1e93c7/b317b5e8, sizes 6386340/5040096 == local git blob hashes; PR +22/-0, 2 files). Sweep 15/15 via GraphQL (_sweep-20261210T0114Z.jsonl): 97 open, 0 new, 0 closed, 0 head moves, 0 state changes; histogram BLOCKED 18/UNSTABLE 41/DIRTY 34/CLEAN 4 identical.
