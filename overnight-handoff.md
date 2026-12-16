@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-16T02:44Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs through 2026-12-16T02:18Z. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=1 queue_open=90 queue_blocked=50. AO #1473 (prior run sync) verified LANDED by content: merge 14990292 == agent-ops main tip, main blobs 45581951/59202646 == local, sizes 6500312/5154068, +22/-0. Sweep 15/15 via GraphQL (_sweep-20261216T0244Z.jsonl) vs 02:14Z baseline: 90 open, 0 new, 0 closed, 0 head moves, 0 state changes; histogram DIRTY 40/UNSTABLE 24/BLOCKED 23/CLEAN 3. Only tip move agent-ops (own #1473 sync).
+- STEP 1: 0 merges of other PRs. Only CLEAN PRs owner-held: WH #1835, PPWA #290, PA3D #7. WH #1919 rechecked: head db24b3fc, only failing check game-unit-tests (bf-maime portrait missing on main base) — exact blocker unchanged: capture bf-maime portrait + portraits-manifest entry on western-heart. Excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched; WH #1894-1898 do-not-merge untouched.
+- STEP 2 verify-done (6 sampled): AO #1473 content-verified (above); WH #1909, PPWA #306, DG #97, CJ #429, WH #1893 all merged=true. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 stale running (checkpoint_audit.py: 1051 managed, 0 stale). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 75% (112G/150G). No media processes running/touched.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634. Owner decisions: merge-or-hold WH #1835 + PPWA #290 + PA3D #7 (only CLEAN); WH #1914 draft mega-diff split-or-close; Bannon #723 CI-timeout route; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; nothing else mergeable without owner word or green checks.
+
 ## Overnight pipeline — 2026-12-16T02:14Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs through 2026-12-16T01:50Z. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=90 queue_blocked=50. AO #1472 (prior run sync) verified LANDED by content: merge da806dca == agent-ops main tip, main blobs 07bca316/47fd71e2 == local, sizes 6498415/5152171, +22/-0. Sweep 15/15 via GraphQL (_sweep-20261216T0214Z.jsonl) vs 01:44Z baseline: 90 open, 0 new, 0 closed, 0 head moves; histogram DIRTY 40/UNSTABLE 24/BLOCKED 23/CLEAN 3. Only tip move agent-ops (own #1472 sync).
