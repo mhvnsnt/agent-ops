@@ -1,3 +1,14 @@
+## Overnight pipeline — 2026-12-16T00:44Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x1 (standing defect). Corroborated idle since 2026-12-02 per prior runs through 2026-12-16T00:24Z. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=1 queue_open=90 queue_blocked=50. AO #1469 (prior run sync) verified LANDED by content: merge c4e37161 == agent-ops main tip, main blobs d1035186/256afe36 == local, +26/-0. Sweep 15/15 via GraphQL (_sweep-20261216T0044Z.jsonl) vs 00:16Z baseline: 90 open, 0 new, 0 closed, histogram DIRTY 29/UNSTABLE 11/BLOCKED 23/CLEAN 2/UNKNOWN 25 (UNKNOWN resolving as GitHub computes mergeability). Tip moves: agent-ops c4e3716 (own sync), physics-playground-pwa 2a22ffb (lane commit "Direction B XXXSL sync: arzu base64 GLB chunk 3", +1/-0, 00:43Z — direct lane landing, untouched). Head move: WH #1919 8e69f81->db24b3f (prior run's branch update), state BLOCKED->UNSTABLE.
+- STEP 1: 0 merges of other PRs. Only CLEAN PRs owner-held: WH #1835, PA3D #7. WH #1919 rechecked: instruction-gate SUCCESS, 13/14 checks green, only game-unit-tests failing (bf-maime portrait missing on main base) — exact blocker unchanged: capture bf-maime portrait + portraits-manifest entry on western-heart. Excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched; WH #1894-1898 do-not-merge untouched.
+- STEP 2 verify-done (6 sampled): AO #1469 content-verified (above); CJ #429, WH #1893, DG #97, WH #1909, PPWA #306 all merged=true. 0 false claims.
+- STEP 3: 1247 checkpoints, 0 unparseable, 0 stale running (checkpoint_audit.py: 1051 managed, 0 stale). Nothing to resume.
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 75% (112G/150G). No media processes touched.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634. Owner decisions: merge-or-hold WH #1835 + PA3D #7 (only CLEAN); WH #1914 draft mega-diff split-or-close; Bannon #723 CI-timeout route; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; nothing else mergeable without owner word or green checks.
+
 ## Overnight pipeline — 2026-12-16T00:16Z (30-min run; first run since 2026-12-11T05:16Z, 4.8-day gap)
 - IDLE: muse.db idle query TIMED OUT x3 (standing defect). Corroborated idle since 2026-12-02 per prior runs through 2026-12-11T05:16Z; daily notes since carry only cron pulses, no user turns. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=4 queue_open=90 queue_blocked=50. Sweep 15/15 via GraphQL (_sweep-20261216T0016Z.jsonl) vs 2026-12-11 baseline: 90 open (3 new, 3 closed), histogram BLOCKED 20/UNSTABLE 9/DIRTY 27/CLEAN 2/UNKNOWN 32 (UNKNOWN = mergeable not yet computed by GitHub after tip moves). Tip moves: western-heart ec297c5, Bannon bb9b2f8, cape-jones 7402d11, physics-playground-pwa dc609c3, dream-girl 0816368, wizard-gang-storage 6030eda, wizard-gang-voice-pipe eea9122, agent-ops 11f732d.
