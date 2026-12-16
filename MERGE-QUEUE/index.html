@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-12-11t0514z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-12-16t0016z-30-min-run-first-run-since-2026-12-11t0516z-48-day-gap" class="md-skip">
           Skip to content
         </a>
       
@@ -1399,6 +1399,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-16t0016z-30-min-run-first-run-since-2026-12-11t0516z-48-day-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-16T00:16Z (30-min run; first run since 2026-12-11T05:16Z, 4.8-day gap)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-12-11t0514z-30-min-run" class="md-nav__link">
@@ -18323,6 +18334,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-16t0016z-30-min-run-first-run-since-2026-12-11t0516z-48-day-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-16T00:16Z (30-min run; first run since 2026-12-11T05:16Z, 4.8-day gap)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-12-11t0514z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -27365,6 +27387,20 @@
 
 
 
+<h2 id="overnight-pipeline-2026-12-16t0016z-30-min-run-first-run-since-2026-12-11t0516z-48-day-gap">Overnight pipeline — 2026-12-16T00:16Z (30-min run; first run since 2026-12-11T05:16Z, 4.8-day gap)<a class="headerlink" href="#overnight-pipeline-2026-12-16t0016z-30-min-run-first-run-since-2026-12-11t0516z-48-day-gap" title="Permanent link">&para;</a></h2>
+<ul>
+<li>IDLE: muse.db idle query TIMED OUT x3 (standing defect). Corroborated idle since 2026-12-02 per prior runs through 2026-12-11T05:16Z; daily notes since carry only cron pulses, no user turns. Lock created, no prior lock.</li>
+<li>QUEUE DELTA: landed_verified=4 queue_open=90 queue_blocked=50. Sweep 15/15 via GraphQL (_sweep-20261216T0016Z.jsonl) vs 2026-12-11 baseline: 90 open (3 new, 3 closed), histogram BLOCKED 20/UNSTABLE 9/DIRTY 27/CLEAN 2/UNKNOWN 32 (UNKNOWN = mergeable not yet computed by GitHub after tip moves). Tip moves: western-heart ec297c5, Bannon bb9b2f8, cape-jones 7402d11, physics-playground-pwa dc609c3, dream-girl 0816368, wizard-gang-storage 6030eda, wizard-gang-voice-pipe eea9122, agent-ops 11f732d.</li>
+<li>LANDED-VERIFIED since baseline (merged=true + merge commit ancestor of main, checked this run): cape-jones #429 (cf23c107, +159/-22), western-heart #1893 (e88949b0, +234/-2), dream-girl #97 (0edddf64, +6/-0), agent-ops #1468 (11f732d == main tip, +22/-0).</li>
+<li>NEW queue items: western-heart #1914 DRAFT DIRTY (+3,339,983/-1,671,617, 276 files — never merge as-is; lane must split/undraft), western-heart #1919 BLOCKED (see below), Bannon #723 BLOCKED (CI runs cancelled at 24h timeout 2026-12-14; re-running burns another 24h — needs lane/owner call on required checks).</li>
+<li>STEP 1 fix applied: WH #1919 (docs-only +31/-0) instruction-gate failure was body format — body reformatted to gate format (original owner-order text preserved), gate re-ran SUCCESS; branch updated with main (head db24b3fc). Still NOT merged: game-unit-tests fails on current main base — bf-maime portrait png missing / not in portraits-manifest (from WH #1893 landing). Exact blocker: capture bf-maime portrait + manifest entry on western-heart, then #1919 goes green. Only CLEAN PRs owner-held: WH #1835, PA3D #7. Excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched; WH #1894-1898 do-not-merge untouched.</li>
+<li>STEP 2 verify-done (6 sampled): CJ #429, WH #1893, DG #97, AO #1468 LANDED-VERIFIED (above); WH #1909 merged=true cdba95f0, PPWA #306 merged=true 63098006. 0 false claims.</li>
+<li>STEP 3: 1247 checkpoints, 0 unparseable, 0 stale running (agent-ops/checkpoint_audit.py: 1051 managed, 0 stale). Nothing to resume.</li>
+<li>STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).</li>
+<li>STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 75% (112G/150G). No media processes touched.</li>
+<li>BLOCKED &gt;72h carried: WH #1835/#1820/#1861, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634. Owner decisions: merge-or-hold WH #1835 + PA3D #7 (only CLEAN); WH #1914 draft mega-diff split-or-close; Bannon #723 CI-timeout route; WH #1892-1898 land-or-close.</li>
+<li>STEP 6/7/8: no new thread/pulls; nothing else mergeable without owner word or green checks.</li>
+</ul>
 <h2 id="overnight-pipeline-2026-12-11t0514z-30-min-run">Overnight pipeline — 2026-12-11T05:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-12-11t0514z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs 2026-12-09T00:22Z-2026-12-11T04:46Z; no user turns. Lock created, no prior lock.</li>
