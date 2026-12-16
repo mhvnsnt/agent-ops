@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overnight-pipeline-2026-12-16t0114z-30-min-run" class="md-skip">
+        <a href="#overnight-pipeline-2026-12-16t0144z-30-min-run" class="md-skip">
           Skip to content
         </a>
       
@@ -1399,6 +1399,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-16t0144z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-16T01:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-12-16t0114z-30-min-run" class="md-nav__link">
@@ -18356,6 +18367,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overnight-pipeline-2026-12-16t0144z-30-min-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overnight pipeline — 2026-12-16T01:44Z (30-min run)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#overnight-pipeline-2026-12-16t0114z-30-min-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -27431,6 +27453,18 @@
 
 
 
+<h2 id="overnight-pipeline-2026-12-16t0144z-30-min-run">Overnight pipeline — 2026-12-16T01:44Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-12-16t0144z-30-min-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs through 2026-12-16T01:19Z. Lock created, no prior lock.</li>
+<li>QUEUE DELTA: landed_verified=1 queue_open=90 queue_blocked=50. AO #1471 (prior run sync) verified LANDED by content: merge fad6cb10 == agent-ops main tip, main blobs 29f7daf7/333bf461 == local, sizes 6496352/5150108, +22/-0. Sweep 15/15 via GraphQL (_sweep-20261216T0144Z.jsonl) vs 01:14Z baseline: 90 open, 0 new, 0 closed, 0 head moves; histogram DIRTY 30/UNSTABLE 11/BLOCKED 23/CLEAN 2/UNKNOWN 24. Tip moves: agent-ops (own #1471 sync); PPWA 2a22ffb-&gt;0ed82dc 01:30Z lane commit (Direction B registry correction), all 24 PPWA PRs UNKNOWN recomputing.</li>
+<li>STEP 1: 0 merges of other PRs. Only CLEAN PRs owner-held: WH #1835, PA3D #7 (PPWA #290 UNKNOWN after tip move, was CLEAN/held). WH #1919 rechecked: instruction-gate pass, 13/14 green, only game-unit-tests failing (bf-maime portrait missing on main base) — exact blocker unchanged: capture bf-maime portrait + portraits-manifest entry on western-heart. Excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched; WH #1894-1898 do-not-merge untouched.</li>
+<li>STEP 2 verify-done (6 sampled): AO #1471 content-verified (above); WH #1909, PPWA #306, DG #97, CJ #429, WH #1893 all merged=true. 0 false claims.</li>
+<li>STEP 3: 1247 checkpoints, 0 unparseable, 0 stale running (checkpoint_audit.py: 1051 managed, 0 stale). Nothing to resume.</li>
+<li>STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).</li>
+<li>STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 75% (112G/150G). No media processes touched.</li>
+<li>BLOCKED &gt;72h carried: WH #1835/#1820/#1861, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634. Owner decisions: merge-or-hold WH #1835 + PPWA #290 + PA3D #7 (only CLEAN/held); WH #1914 draft mega-diff split-or-close; Bannon #723 CI-timeout route; WH #1892-1898 land-or-close.</li>
+<li>STEP 6/7/8: no new thread/pulls; nothing else mergeable without owner word or green checks.</li>
+</ul>
 <h2 id="overnight-pipeline-2026-12-16t0114z-30-min-run">Overnight pipeline — 2026-12-16T01:14Z (30-min run)<a class="headerlink" href="#overnight-pipeline-2026-12-16t0114z-30-min-run" title="Permanent link">&para;</a></h2>
 <ul>
 <li>IDLE: muse.db idle query TIMED OUT x3 (standing defect). Corroborated idle since 2026-12-02 per prior runs through 2026-12-16T00:47Z. Lock created, no prior lock.</li>
