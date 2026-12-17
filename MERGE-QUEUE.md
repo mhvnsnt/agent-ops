@@ -1,3 +1,15 @@
+## Overnight pipeline — 2026-12-17T00:14Z (30-min run)
+- IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs through 2026-12-16T23:50Z. Lock created, no prior lock.
+- QUEUE DELTA: landed_verified=1 queue_open=90 queue_blocked=50. AO #1516 (prior run sync) verified LANDED by content: merge 79a08356 == agent-ops main tip, main blobs fa3ac92d/ecf6719a == local, sizes 6589821/5243577.
+- SWEEP: 15/15 via GraphQL (_sweep-20261217T0015Z.jsonl) vs 23:45Z baseline: 90 open, 0 new, 0 closed, 0 head moves, 0 state changes; histogram DIRTY 40/UNSTABLE 24/BLOCKED 23/CLEAN 3. Only tip move agent-ops 79a0835 (own #1516).
+- STEP 1: 0 merges of other PRs. Only CLEAN PRs owner-held: WH #1835, PPWA #290, PA3D #7 — not merged. WH #1919 rechecked: head db24b3fc, 13/14 checks green, only game-unit-tests failing (bf-maime portrait missing on main base) — exact blocker unchanged: capture bf-maime portrait + portraits-manifest entry on western-heart. Excluded Bannon #78 / WH #377 / CJ #156/#157/#167 untouched; WH #1894-1898 do-not-merge untouched.
+- STEP 2 verify-done (6 sampled): AO #1516 content-verified (above); AO #1515/#1514, CJ #429, WH #1893, DG #97 all merged=true with merge commit ancestor of main (compare behind=0). 0 false claims.
+- STEP 3: 1247 checkpoints parsed, 0 unparseable, 0 running watchdog, 0 stale. Nothing to resume. (~/workspace/tools/checkpoint_audit.py absent — tools archived; parsed directly.)
+- STEP 4 canon-sync: nothing new (MEMORY.md md5 c5e4743a unchanged).
+- STEP 5: failure-alerts.log nothing new since 2026-10-20. Disk 75% (112G/150G). No media processes running/touched.
+- BLOCKED >72h carried: WH #1835/#1820/#1861, PPWA #290/#293, PA3D #7, Bannon #382/#625/#628/#631/#634. Owner decisions: merge-or-hold WH #1835 + PPWA #290 + PA3D #7 (only CLEAN); WH #1914 draft mega-diff split-or-close; Bannon #723 CI-timeout route; WH #1892-1898 land-or-close.
+- STEP 6/7/8: no new thread/pulls; nothing else mergeable without owner word or green checks.
+
 ## Overnight pipeline — 2026-12-16T23:44Z (30-min run)
 - IDLE: muse.db idle query TIMED OUT x2 (standing defect). Corroborated idle since 2026-12-02 per prior runs through 2026-12-16T23:20Z. Lock created, no prior lock.
 - QUEUE DELTA: landed_verified=1 queue_open=90 queue_blocked=50. AO #1515 (prior run sync) verified LANDED by content: merge 346d13bc == agent-ops main tip, main blobs 2d46a284/320ad2f1 == local, sizes 6587788/5241544.
