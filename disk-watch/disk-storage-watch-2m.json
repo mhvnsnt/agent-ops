@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "disk-storage-watch-2m",
+  "enabled": true,
+  "script_path": "~/hooks/scripts/disk-storage-watch-2m.sh",
+  "prompt": "Real's only always-on job (his order 2026-12-31): the disk storage watch. A script checks disk every 2 minutes for free and wakes you only when usage is at or above 75% (at most hourly) or at or above 85% (at most every 15 minutes). Everything else stays paused; do not start any other work, side work, or scheduled jobs.\n\nYour job this run: disk storing/moving, never blind clearing. Check `df -h /home/hatch`, find the largest consumers, and store what is not actively needed into its appropriate GitHub repo/release or TeraBox, verified byte-identical (hash/size) before anything comes off disk. Mandatory rules: run the pre-clear gate `~/workspace/agent-ops/disk-clear-guard.sh --stored-manifest <manifest> <dir>` and get CLEARABLE before ANY directory delete; one-store rule for game files (100% verified on GitHub OR TeraBox, pull-back proven, no active teardown/decoding, log incomplete teardowns on ~/workspace/agent-ops/TEARDOWN-IDLE-QUEUE.md first); never delete in-flight downloads/uploads/renders, partial files, .DO_NOT_DELETE dirs, uncommitted work, or anything unverified. Log every store/clear with backup location to ~/workspace/agent-ops/disk-cleanup-log.md. Target back below 75%, ideally below 70%. CloudDog stays decommissioned by owner order; never resurrect it.\n\nReport only if something is critically wrong: cannot get below 85% after storing/clearing all safe targets, or a backup verification failed. Otherwise report briefly that the pass completed and the final usage; the main agent will stay silent.",
+  "poll_interval_secs": 120,
+  "script_timeout_secs": 600,
+  "delivery": {
+    "surface": "main"
+  },
+  "presentation_locale": "en-US",
+  "created_at_ms": 1798705664112,
+  "updated_at_ms": 1798705666527
+}
