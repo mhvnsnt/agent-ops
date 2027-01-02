@@ -27,3 +27,6 @@ Owner orders this day: restart the runner; store stuff in repos safely then clea
 ## Also landed today
 - Gigaleak checkpoint untrack fix merged: mhvnsnt/agent-ops PR #1574, merge adc5b33622699d52eea5c41def325f5f7edda10e. Checkpoint attempts 2344 intact locally + backup ~/workspace/checkpoint-backups/.
 - Diagnostic script local: ~/workspace/agent-ops/oracle-runner-fix-20270101.sh (deletes nothing).
+
+## Update 2027-01-01 evening
+Limit increase request submitted and REJECTED by Oracle: "Your tenancy is not eligible to submit a limit request." No request created. Remaining routes: owner adds payment method and upgrades account to Pay As You Go, then relaunch from preserved boot volume; or leave drive parked. Nothing deleted. State doc + diagnostic script pushed to agent-ops main (d4befb19, 1c226770).
